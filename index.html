@@ -47,12 +47,11 @@
 
         header {
             width: 100%;
-            padding: 12px 14px;
+            padding: 10px 12px;
             background: rgba(6, 10, 18, 0.94);
             border-bottom: 1px solid rgba(0, 255, 136, 0.2);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             gap: 8px;
             position: sticky;
             top: 0;
@@ -61,13 +60,15 @@
         }
 
         .brand-wrap {
+            width: 100%;
             display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .brand {
-            font-size: 1.02rem;
+            font-size: 1.05rem;
             font-weight: 900;
             letter-spacing: 0.6px;
             white-space: nowrap;
@@ -77,27 +78,32 @@
         }
 
         .page-indicator {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             white-space: nowrap;
         }
 
         .nav-actions {
-            display: flex;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 6px;
-            flex-shrink: 0;
         }
 
         .nav-btn {
+            width: 100%;
             background: rgba(255, 255, 255, 0.07);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 10px;
-            padding: 6px 10px;
-            font-size: 0.76rem;
+            padding: 6px 4px;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
+            text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             transition: 0.2s;
         }
 
@@ -107,11 +113,16 @@
             background: rgba(0, 255, 136, 0.1);
         }
 
+        .nav-btn.updates-btn {
+            border-color: rgba(0, 212, 255, 0.35);
+            color: var(--neon-blue);
+        }
+
         .page {
             display: none;
             width: 94%;
             max-width: 540px;
-            margin: 22px auto;
+            margin: 20px auto;
             flex: 1;
             animation: pageFade 0.28s ease;
         }
@@ -280,6 +291,20 @@
             margin-bottom: 14px;
         }
 
+        .question-count-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .q-count-btn {
+            padding: 12px 6px;
+            font-size: 1rem;
+            font-weight: 900;
+            border-radius: 12px;
+        }
+
         .time-choice-btn {
             padding: 14px 8px;
             font-size: 1rem;
@@ -421,6 +446,18 @@
             margin: 8px 0;
         }
 
+        .player-meta-pill {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--gold);
+        }
+
         .timer-box {
             font-size: 2.3rem;
             font-weight: 900;
@@ -493,6 +530,29 @@
             color: var(--gold);
         }
 
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 12, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 50;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 380px;
+            background: #0f182c;
+            border: 1px solid rgba(0, 212, 255, 0.35);
+            border-radius: 20px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }
+
         .hidden {
             display: none !important;
         }
@@ -511,6 +571,7 @@
         <button class="nav-btn active" id="navSetup" onclick="navigateTo('pageSetup')">اللاعبون</button>
         <button class="nav-btn" id="navHub" onclick="navigateTo('pageHub')">الألعاب</button>
         <button class="nav-btn" id="navScores" onclick="navigateTo('pageScores')">النتائج</button>
+        <button class="nav-btn updates-btn" id="navUpdates" onclick="openUpdatesLink()">التحديثات</button>
     </div>
 </header>
 
@@ -552,7 +613,7 @@
             <div class="game-tile" onclick="openGame('pagePenalty')">
                 <div class="icon">🥅</div>
                 <strong>ضربات الجزاء</strong>
-                <div class="desc">تبادل تسديد وصد • 5 ضربات + ضربة بضربة</div>
+                <div class="desc">3 أو 6 أماكن • 5 ضربات + ضربة بضربة</div>
             </div>
 
             <div class="game-tile" onclick="openGame('pageTimeAuction')">
@@ -563,14 +624,14 @@
 
             <div class="game-tile" onclick="openGame('pageImpostor')">
                 <div class="icon">🕵️‍♂️</div>
-                <strong>المندس الكروي</strong>
-                <div class="desc">3+ لاعبين • +55 لاعب 🔀 عشوائي</div>
+                <strong>اللاعب الخفي</strong>
+                <div class="desc">3+ لاعبين • +80 لاعب 🔀 عشوائي</div>
             </div>
 
             <div class="game-tile" onclick="openGame('pageTrivia')">
                 <div class="icon">🧠</div>
-                <strong>خمن اللحظة</strong>
-                <div class="desc">+55 سؤال كروي • 🔀 عشوائي • 3 جولات</div>
+                <strong>أسئلة كروية</strong>
+                <div class="desc">+250 سؤال كروي • 🔀 عشوائي • 5 إلى 25 سؤال</div>
             </div>
         </div>
     </div>
@@ -581,10 +642,23 @@
     <div class="card">
         <h2>
             <span>🥅 ضربات الجزاء</span>
-            <span class="badge" id="penStatusBadge">اختيار اللاعبين</span>
+            <span class="badge" id="penStatusBadge">اختيار النظام</span>
         </h2>
 
-        <div id="penaltySetup">
+        <div id="penaltyModeStep">
+            <div class="goal-box" style="text-align: center;">
+                <div style="font-size: 0.85rem; color: var(--neon-blue);">نظام زوايا المرمى</div>
+                <div style="font-size: 1.05rem; font-weight: 900; margin-top: 6px;">
+                    اختر عدد أماكن التسديد والصد:
+                </div>
+            </div>
+            <div class="games-grid">
+                <button onclick="selectPenaltyZonesCount(6)">🎯 6 أماكن</button>
+                <button class="gold-btn" onclick="selectPenaltyZonesCount(3)">⚡ 3 أماكن</button>
+            </div>
+        </div>
+
+        <div id="penaltySetup" class="hidden">
             <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 10px;">
                 اختر المسدد (يبدأ بالتسديد في الضربة 1) والحارس (يبدأ بالصد في الضربة 1):
             </p>
@@ -611,20 +685,13 @@
                 <div class="goal-box" style="text-align: center;">
                     <div style="font-size: 0.82rem; color: var(--gold);">📱 التليفون الآن مع المسدد</div>
                     <div style="font-size: 1.18rem; font-weight: 900; color: var(--neon-green); margin-top: 4px;">
-                        المسدس: <span id="activeShooterName"></span> (ضد الحارس <span id="activeKeeperName"></span>)
+                        المسدد هو: <span id="activeShooterName"></span> (ضد الحارس <span id="activeKeeperName"></span>)
                     </div>
                     <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
                         اختر زاوية التسديد ثم سلّم التليفون للحارس:
                     </div>
                 </div>
-                <div class="zones-grid">
-                    <button class="zone-btn" onclick="recordShooterAngle('يمين علوي')">↗️ يمين علوي</button>
-                    <button class="zone-btn" onclick="recordShooterAngle('وسط علوي')">⬆️ وسط علوي</button>
-                    <button class="zone-btn" onclick="recordShooterAngle('شمال علوي')">↖️ شمال علوي</button>
-                    <button class="zone-btn" onclick="recordShooterAngle('يمين سفلي')">↘️ يمين سفلي</button>
-                    <button class="zone-btn" onclick="recordShooterAngle('الوسط')">🎯 الوسط</button>
-                    <button class="zone-btn" onclick="recordShooterAngle('شمال سفلي')">↙️ شمال سفلي</button>
-                </div>
+                <div class="zones-grid" id="shooterZonesGrid"></div>
             </div>
 
             <div id="penKeeperBox" class="hidden">
@@ -634,17 +701,10 @@
                         الحارس: <span id="keeperActionName"></span>
                     </div>
                     <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
-                        المسدس صوّب بالفعل! اختر زاوية الصد:
+                        المسدد صوّب بالفعل! اختر زاوية الصد:
                     </div>
                 </div>
-                <div class="zones-grid">
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('يمين علوي')">↗️ يمين علوي</button>
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('وسط علوي')">⬆️ وسط علوي</button>
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('شمال علوي')">↖️ شمال علوي</button>
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('يمين سفلي')">↘️ يمين سفلي</button>
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('الوسط')">🎯 الوسط</button>
-                    <button class="zone-btn secondary" onclick="recordKeeperAngle('شمال سفلي')">↙️ شمال سفلي</button>
-                </div>
+                <div class="zones-grid" id="keeperZonesGrid"></div>
             </div>
 
             <div id="penStepResult" class="hidden">
@@ -724,11 +784,11 @@
     </div>
 </section>
 
-<!-- صفحة 5: المندس الكروي -->
+<!-- صفحة 5: اللاعب الخفي -->
 <section id="pageImpostor" class="page">
     <div class="card">
         <h2>
-            <span>🕵️‍♂️ المندس الكروي 🔀</span>
+            <span>🕵️‍♂️ اللاعب الخفي 🔀</span>
             <span class="badge" id="impStageBadge">كشف الأدوار</span>
         </h2>
 
@@ -749,14 +809,14 @@
                 <div style="margin-top: 6px; font-size: 0.9rem; color: var(--text-muted);">اختر طريقة المواجهة بين اللاعبين:</div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <button onclick="startOneWordRounds()">💬 كلمة واحدة (3 لفات)</button>
+                <button onclick="startOneWordRounds()">💬 كلمة واحدة (لفتين)</button>
                 <button class="secondary" onclick="startInterrogations()">❓ أسئلة بين اللاعبين (عشوائي)</button>
             </div>
         </div>
 
         <div id="impOneWordStage" class="hidden" style="text-align: center;">
             <div class="goal-box">
-                <div style="font-size: 0.82rem; color: var(--neon-blue);" id="oneWordLapLabel">اللفة 1 / 3</div>
+                <div style="font-size: 0.82rem; color: var(--neon-blue);" id="oneWordLapLabel">اللفة 1 / 2</div>
                 <div style="font-size: 1.55rem; font-weight: 900; color: var(--gold); margin: 8px 0;" id="oneWordCurrentPlayer"></div>
                 <div style="font-size: 0.88rem; color: var(--text-muted);">قل كلمة واحدة عن اللاعب السري</div>
             </div>
@@ -782,7 +842,7 @@
 
         <div id="impRevealImpostorStage" class="hidden" style="text-align: center;">
             <div class="summary-box">
-                <div style="font-size: 1.25rem; font-weight: 900; color: var(--neon-red);">🕵️‍♂️ المهندس الكروي</div>
+                <div style="font-size: 1.25rem; font-weight: 900; color: var(--neon-red);">🕵️‍♂️ اللاعب الخفي</div>
                 <div class="timer-box" id="impCountdown321">3</div>
                 <div id="impIdentityReveal" class="hidden" style="font-size: 1.45rem; font-weight: 900; color: var(--gold); margin-top: 8px;"></div>
             </div>
@@ -791,7 +851,11 @@
 
         <div id="impCircleGuessStage" class="hidden" style="text-align: center;">
             <div class="goal-box">
-                <div style="font-size: 0.82rem; color: var(--neon-blue);">دور المهندس: اختر اللاعب السري من الـ 10 اختيارات</div>
+                <div style="font-size: 0.82rem; color: var(--neon-blue);">دور اللاعب الخفي: اختر اللاعب السري من الـ 10 اختيارات</div>
+                <div style="font-size: 1rem; font-weight: 900; color: var(--gold); margin-top: 6px;">
+                    الاسم: <span id="impCirclePlayerName"></span>
+                </div>
+                <div id="impCircleMetaBadge" class="player-meta-pill"></div>
                 <div class="timer-box" id="imp20SecTimer">20.0</div>
                 <div class="spinner-ring-wrap">
                     <div class="spinner-ring">⚽</div>
@@ -802,7 +866,7 @@
 
         <div id="impFinalResultStage" class="hidden" style="text-align: center;">
             <div class="summary-box">
-                <div style="font-size: 1.25rem; font-weight: 900; color: var(--gold);">🏁 انتهت جولة المندس الكروي!</div>
+                <div style="font-size: 1.25rem; font-weight: 900; color: var(--gold);">🏁 انتهت جولة اللاعب الخفي!</div>
                 <div id="impFinalDetails" style="margin-top: 10px; font-size: 0.95rem; line-height: 1.7;"></div>
             </div>
             <button style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
@@ -810,24 +874,40 @@
     </div>
 </section>
 
-<!-- صفحة 6: خمن اللحظة -->
+<!-- صفحة 6: أسئلة كروية -->
 <section id="pageTrivia" class="page">
     <div class="card">
         <h2>
-            <span>🧠 خمن اللحظة 🔀</span>
-            <span class="badge" id="triviaRoundBadge">لغز 1 / 3</span>
+            <span>🧠 أسئلة كروية 🔀</span>
+            <span class="badge" id="triviaRoundBadge">اختيار العدد</span>
         </h2>
 
-        <div id="triviaActiveArea">
+        <div id="triviaCountStep">
+            <div class="goal-box" style="text-align: center;">
+                <div style="font-size: 0.85rem; color: var(--neon-blue);">سحب عشوائي بالكامل من الأسئلة الكروية</div>
+                <div style="font-size: 1.05rem; font-weight: 900; margin-top: 6px;">
+                    اختر عدد الأسئلة قبل البدء:
+                </div>
+            </div>
+            <div class="question-count-grid">
+                <button class="q-count-btn" onclick="startTriviaWithCount(5)">5</button>
+                <button class="q-count-btn secondary" onclick="startTriviaWithCount(10)">10</button>
+                <button class="q-count-btn secondary" onclick="startTriviaWithCount(15)">15</button>
+                <button class="q-count-btn secondary" onclick="startTriviaWithCount(20)">20</button>
+                <button class="q-count-btn gold-btn" onclick="startTriviaWithCount(25)">25</button>
+            </div>
+        </div>
+
+        <div id="triviaActiveArea" class="hidden">
             <div class="goal-box">
-                <div style="font-size: 0.8rem; color: var(--neon-blue);">لغز كروي</div>
+                <div style="font-size: 0.8rem; color: var(--neon-blue);">سؤال كروي عشوائي</div>
                 <div id="triviaQuestion" style="font-size: 1.12rem; font-weight: 900; margin-top: 6px;"></div>
                 <div id="triviaAnswer" class="hidden" style="margin-top: 10px; color: var(--neon-green); font-weight: 700;"></div>
             </div>
 
             <div style="display: flex; gap: 8px; margin-bottom: 14px;">
                 <button class="secondary" style="flex: 1;" onclick="revealTriviaAnswer()">إظهار الإجابة</button>
-                <button class="secondary" style="flex: 1;" onclick="nextTriviaRound(null)">تخطي اللغز</button>
+                <button class="secondary" style="flex: 1;" onclick="nextTriviaRound(null)">تخطي السؤال</button>
             </div>
 
             <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">منح +100 نقطة للفائز والانتقال للتالي:</div>
@@ -836,10 +916,13 @@
 
         <div id="triviaEndArea" class="hidden">
             <div class="summary-box">
-                <div style="font-size: 1.2rem; font-weight: 900; color: var(--gold);">انتهت جولات خمن اللحظة!</div>
+                <div style="font-size: 1.2rem; font-weight: 900; color: var(--gold);">انتهت جولات الأسئلة الكروية!</div>
                 <div id="triviaSummaryDetail" style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);"></div>
             </div>
-            <button style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button style="width: 100%;" onclick="initTriviaGame()">لعب مرة أخرى (اختيار عدد الأسئلة) 🔄</button>
+                <button class="secondary" style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+            </div>
         </div>
     </div>
 </section>
@@ -849,13 +932,41 @@
     <div class="card">
         <h2>
             <span>🏆 جدول النقاط</span>
-            <button class="nav-btn" onclick="resetScores()">تصفير النقاط</button>
+            <button class="nav-btn" style="width:auto; padding:6px 12px;" onclick="resetScores()">تصفير النقاط</button>
         </h2>
         <div id="scoresList"></div>
     </div>
 </section>
 
+<!-- نافذة التحديثات -->
+<div id="updatesModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUpdatesModal()">
+    <div class="modal-card">
+        <div style="font-size: 2rem; margin-bottom: 8px;">🔄</div>
+        <div style="font-size: 1.15rem; font-weight: 900; color: var(--neon-blue); margin-bottom: 8px;">التحديثات</div>
+        <div id="updatesModalMessage" style="font-size: 0.98rem; font-weight: 700; color: var(--gold); margin-bottom: 18px;">
+            سوف تتوفر قريباً
+        </div>
+        <button style="width: 100%;" onclick="closeUpdatesModal()">حسناً</button>
+    </div>
+</div>
+
 <script>
+    const UPDATES_WEBSITE_URL = "(موقع التحديثات)";
+
+    function openUpdatesLink() {
+        const cleanUrl = String(UPDATES_WEBSITE_URL || "").trim();
+        if (!cleanUrl || cleanUrl === "(موقع التحديثات)") {
+            document.getElementById("updatesModalMessage").innerText = "سوف تتوفر قريباً";
+            document.getElementById("updatesModal").classList.remove("hidden");
+            return;
+        }
+        window.open(cleanUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function closeUpdatesModal() {
+        document.getElementById("updatesModal").classList.add("hidden");
+    }
+
     const STORAGE_KEY = "ahmed_games_kora_v3";
     let players = loadSavedPlayers();
 
@@ -864,27 +975,110 @@
         pageHub: "صفحة الألعاب",
         pagePenalty: "ضربات الجزاء",
         pageTimeAuction: "مزاد الوقت",
-        pageImpostor: "لعبة المندس الكروي",
-        pageTrivia: "لعبة خمن اللحظة",
+        pageImpostor: "لعبة اللاعب الخفي",
+        pageTrivia: "لعبة أسئلة كروية",
         pageScores: "صفحة النتائج"
     };
 
-    const footballPlayers = [
-        "محمد صلاح", "ليونيل ميسي", "كريستيانو رونالدو", "زين الدين زيدان",
-        "كيفين دي بروين", "سيرجيو راموس", "نيمار جونيور", "لوكا مودريتش",
-        "إيرلينج هالاند", "محمد أبو تريكة", "كيليان مبابي", "مانويل نوير",
-        "رونالدينيو", "رونالدو الظاهرة", "أندريس إنييستا", "تشافي هيرنانديز",
-        "كريم بنزيما", "توني كروس", "مارسيلو", "باولو مالديني",
-        "أليساندرو نيستا", "جانلويجي بوفون", "أندريا بيرلو", "فرانشيسكو توتي",
-        "تييري هنري", "دينيس بيركامب", "ستيفن جيرارد", "فرانك لامبارد",
-        "واين روني", "ديدييه دروجبا", "صامويل إيتو", "يايا توريه",
-        "ساديو ماني", "رياض محرز", "أشرف حكيمي", "حكيم زياش",
-        "عمر مرموش", "إمام عاشور", "محمود الخطيب", "حسام حسن",
-        "وائل جمعة", "عصام الحضري", "ميدو", "شيكابالا",
-        "فينيسيوس جونيور", "جود بيلينجهام", "بوكايو ساكا", "لامين يامال",
-        "بيدري", "جافي", "أنطوان جريزمان", "هاري كين",
-        "روبرت ليفاندوفسكي", "إيكر كاسياس", "كارليس بويول"
+    // قاعدة بيانات اللاعبين الكرويين (83 لاعب: المركز والمنتخب مخفيان وقت التخمين + الحالة حالي 🩶 أو أيقون / معتزل ⭐)
+    const footballPlayersData = [
+        { name: "محمد صلاح", pos: "جناح أيمن (RW)", team: "منتخب مصر", status: "حالي 🩶" },
+        { name: "ليونيل ميسي", pos: "جناح أيمن / صانع ألعاب", team: "منتخب الأرجنتين", status: "حالي 🩶" },
+        { name: "كريستيانو رونالدو", pos: "مهاجم صريح (ST)", team: "منتخب البرتغال", status: "حالي 🩶" },
+        { name: "زين الدين زيدان", pos: "وسط مهاجم (CAM)", team: "منتخب فرنسا", status: "أيقون / معتزل ⭐" },
+        { name: "كيفين دي بروين", pos: "وسط مركزي / صانع ألعاب", team: "منتخب بلجيكا", status: "حالي 🩶" },
+        { name: "سيرجيو راموس", pos: "قلب دفاع (CB)", team: "منتخب إسبانيا", status: "حالي 🩶" },
+        { name: "نيمار جونيور", pos: "جناح أيسر / صانع ألعاب", team: "منتخب البرازيل", status: "حالي 🩶" },
+        { name: "لوكا مودريتش", pos: "وسط مركزي (CM)", team: "منتخب كرواتيا", status: "حالي 🩶" },
+        { name: "إيرلينج هالاند", pos: "مهاجم صريح (ST)", team: "منتخب النرويج", status: "حالي 🩶" },
+        { name: "محمد أبو تريكة", pos: "وسط مهاجم (CAM)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "كيليان مبابي", pos: "مهاجم / جناح أيسر", team: "منتخب فرنسا", status: "حالي 🩶" },
+        { name: "مانويل نوير", pos: "حارس مرمى (GK)", team: "منتخب ألمانيا", status: "حالي 🩶" },
+        { name: "رونالدينيو", pos: "جناح أيسر / صانع ألعاب", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" },
+        { name: "رونالدو الظاهرة", pos: "مهاجم صريح (ST)", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" },
+        { name: "أندريس إنييستا", pos: "وسط مركزي (CM)", team: "منتخب إسبانيا", status: "أيقون / معتزل ⭐" },
+        { name: "تشافي هيرنانديز", pos: "وسط مركزي (CM)", team: "منتخب إسبانيا", status: "أيقون / معتزل ⭐" },
+        { name: "كريم بنزيما", pos: "مهاجم صريح (ST)", team: "منتخب فرنسا", status: "حالي 🩶" },
+        { name: "توني كروس", pos: "وسط مركزي (CM)", team: "منتخب ألمانيا", status: "أيقون / معتزل ⭐" },
+        { name: "مارسيلو", pos: "ظهير أيسر (LB)", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" },
+        { name: "باولو مالديني", pos: "قلب دفاع / ظهير أيسر", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "أليساندرو نيستا", pos: "قلب دفاع (CB)", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "جانلويجي بوفون", pos: "حارس مرمى (GK)", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "أندريا بيرلو", pos: "وسط محور (CDM)", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "فرانشيسكو توتي", pos: "وسط مهاجم / مهاجم ثاني", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "تييري هنري", pos: "مهاجم / جناح أيسر", team: "منتخب فرنسا", status: "أيقون / معتزل ⭐" },
+        { name: "دينيس بيركامب", pos: "مهاجم ثاني / صانع ألعاب", team: "منتخب هولندا", status: "أيقون / معتزل ⭐" },
+        { name: "ستيفن جيرارد", pos: "وسط مركزي (CM)", team: "منتخب إنجلترا", status: "أيقون / معتزل ⭐" },
+        { name: "فرانك لامبارد", pos: "وسط مركزي (CM)", team: "منتخب إنجلترا", status: "أيقون / معتزل ⭐" },
+        { name: "واين روني", pos: "مهاجم صريح (ST)", team: "منتخب إنجلترا", status: "أيقون / معتزل ⭐" },
+        { name: "ديدييه دروجبا", pos: "مهاجم صريح (ST)", team: "منتخب كوت ديفوار", status: "أيقون / معتزل ⭐" },
+        { name: "صامويل إيتو", pos: "مهاجم صريح (ST)", team: "منتخب الكاميرون", status: "أيقون / معتزل ⭐" },
+        { name: "يايا توريه", pos: "وسط مركزي (CM)", team: "منتخب كوت ديفوار", status: "أيقون / معتزل ⭐" },
+        { name: "ساديو ماني", pos: "جناح أيسر (LW)", team: "منتخب السنغال", status: "حالي 🩶" },
+        { name: "رياض محرز", pos: "جناح أيمن (RW)", team: "منتخب الجزائر", status: "حالي 🩶" },
+        { name: "أشرف حكيمي", pos: "ظهير أيمن (RB)", team: "منتخب المغرب", status: "حالي 🩶" },
+        { name: "حكيم زياش", pos: "جناح أيمن (RW)", team: "منتخب المغرب", status: "حالي 🩶" },
+        { name: "عمر مرموش", pos: "مهاجم / جناح أيسر", team: "منتخب مصر", status: "حالي 🩶" },
+        { name: "إمام عاشور", pos: "وسط مركزي (CM)", team: "منتخب مصر", status: "حالي 🩶" },
+        { name: "محمود الخطيب", pos: "مهاجم / صانع ألعاب", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "حسام حسن", pos: "مهاجم صريح (ST)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "وائل جمعة", pos: "قلب دفاع (CB)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "عصام الحضري", pos: "حارس مرمى (GK)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "ميدو", pos: "مهاجم صريح (ST)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "شيكابالا", pos: "وسط مهاجم / جناح أيمن", team: "منتخب مصر", status: "حالي 🩶" },
+        { name: "فينيسيوس جونيور", pos: "جناح أيسر (LW)", team: "منتخب البرازيل", status: "حالي 🩶" },
+        { name: "جود بيلينجهام", pos: "وسط مهاجم (CAM)", team: "منتخب إنجلترا", status: "حالي 🩶" },
+        { name: "بوكايو ساكا", pos: "جناح أيمن (RW)", team: "منتخب إنجلترا", status: "حالي 🩶" },
+        { name: "لامين يامال", pos: "جناح أيمن (RW)", team: "منتخب إسبانيا", status: "حالي 🩶" },
+        { name: "بيدري", pos: "وسط مركزي (CM)", team: "منتخب إسبانيا", status: "حالي 🩶" },
+        { name: "جافي", pos: "وسط مركزي (CM)", team: "منتخب إسبانيا", status: "حالي 🩶" },
+        { name: "أنطوان جريزمان", pos: "مهاجم ثاني / وسط مهاجم", team: "منتخب فرنسا", status: "حالي 🩶" },
+        { name: "هاري كين", pos: "مهاجم صريح (ST)", team: "منتخب إنجلترا", status: "حالي 🩶" },
+        { name: "روبرت ليفاندوفسكي", pos: "مهاجم صريح (ST)", team: "منتخب بولندا", status: "حالي 🩶" },
+        { name: "إيكر كاسياس", pos: "حارس مرمى (GK)", team: "منتخب إسبانيا", status: "أيقون / معتزل ⭐" },
+        { name: "كارليس بويول", pos: "قلب دفاع (CB)", team: "منتخب إسبانيا", status: "أيقون / معتزل ⭐" },
+
+        // --- 28 لاعب إضافي جديد ---
+        { name: "دييجو مارادونا", pos: "وسط مهاجم (CAM)", team: "منتخب الأرجنتين", status: "أيقون / معتزل ⭐" },
+        { name: "بيليه", pos: "مهاجم صريح (ST)", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" },
+        { name: "يوهان كرويف", pos: "مهاجم / صانع ألعاب", team: "منتخب هولندا", status: "أيقون / معتزل ⭐" },
+        { name: "فرانز بيكنباور", pos: "قلب دفاع / ليبرو", team: "منتخب ألمانيا", status: "أيقون / معتزل ⭐" },
+        { name: "كاكا", pos: "وسط مهاجم (CAM)", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" },
+        { name: "لويس فيجو", pos: "جناح أيمن (RW)", team: "منتخب البرتغال", status: "أيقون / معتزل ⭐" },
+        { name: "ديفيد بيكهام", pos: "وسط أيمن / وسط مركزي", team: "منتخب إنجلترا", status: "أيقون / معتزل ⭐" },
+        { name: "روبن فان بيرسي", pos: "مهاجم صريح (ST)", team: "منتخب هولندا", status: "أيقون / معتزل ⭐" },
+        { name: "لويس سواريز", pos: "مهاجم صريح (ST)", team: "منتخب الأوروجواي", status: "حالي 🩶" },
+        { name: "سيرخيو أجويرو", pos: "مهاجم صريح (ST)", team: "منتخب الأرجنتين", status: "أيقون / معتزل ⭐" },
+        { name: "زلاتان إبراهيموفيتش", pos: "مهاجم صريح (ST)", team: "منتخب السويد", status: "أيقون / معتزل ⭐" },
+        { name: "إدين هازارد", pos: "جناح أيسر (LW)", team: "منتخب بلجيكا", status: "أيقون / معتزل ⭐" },
+        { name: "فيرجيل فان دايك", pos: "قلب دفاع (CB)", team: "منتخب هولندا", status: "حالي 🩶" },
+        { name: "سون هيونج مين", pos: "جناح أيسر / مهاجم", team: "منتخب كوريا الجنوبية", status: "حالي 🩶" },
+        { name: "رودري", pos: "وسط محور (CDM)", team: "منتخب إسبانيا", status: "حالي 🩶" },
+        { name: "فابيو كانافارو", pos: "قلب دفاع (CB)", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "فابيو جروسو", pos: "ظهير أيسر (LB)", team: "منتخب إيطاليا", status: "أيقون / معتزل ⭐" },
+        { name: "إيمانويل بيتي", pos: "وسط محور (CDM)", team: "منتخب فرنسا", status: "أيقون / معتزل ⭐" },
+        { name: "أولي جونار سولشاير", pos: "مهاجم صريح (ST)", team: "منتخب النرويج", status: "أيقون / معتزل ⭐" },
+        { name: "إيدير", pos: "مهاجم صريح (ST)", team: "منتخب البرتغال", status: "حالي 🩶" },
+        { name: "رابح ماجر", pos: "مهاجم / جناح أيمن", team: "منتخب الجزائر", status: "أيقون / معتزل ⭐" },
+        { name: "مجدي عبد الغني", pos: "وسط مركزي (CM)", team: "منتخب مصر", status: "أيقون / معتزل ⭐" },
+        { name: "جاريث بيل", pos: "جناح أيمن / جناح أيسر", team: "منتخب ويلز", status: "أيقون / معتزل ⭐" },
+        { name: "فرناندو توريس", pos: "مهاجم صريح (ST)", team: "منتخب إسبانيا", status: "أيقون / معتزل ⭐" },
+        { name: "آلان شيرر", pos: "مهاجم صريح (ST)", team: "منتخب إنجلترا", status: "أيقون / معتزل ⭐" },
+        { name: "رادجا ناينجولان", pos: "وسط مركزي (CM)", team: "منتخب بلجيكا", status: "حالي 🩶" },
+        { name: "إيدين دجيكو", pos: "مهاجم صريح (ST)", team: "منتخب البوسنة والهرسك", status: "حالي 🩶" },
+        { name: "داني ألفيش", pos: "ظهير أيمن (RB)", team: "منتخب البرازيل", status: "أيقون / معتزل ⭐" }
     ];
+
+    const footballPlayers = footballPlayersData.map(p => p.name);
+
+    function getPlayerMeta(name) {
+        return footballPlayersData.find(p => p.name === name) || {
+            name,
+            pos: "لاعب كرة قدم",
+            team: "منتخب وطني",
+            status: "حالي 🩶"
+        };
+    }
 
     const auctionChallenges = [
         "اذكر أكبر عدد من اللاعبين لعبوا لريال مدريد وبرشلونة",
@@ -955,7 +1149,207 @@
         { q: "في أي بلد أُقيمت بطولة كأس العالم 2010؟", a: "جنوب أفريقيا" },
         { q: "من هو اللاعب المصري الذي تألق مع آينتراخت فرانكفورت ومانشستر سيتي؟", a: "عمر مرموش" },
         { q: "كم عدد التغييرات المسموحة في المباريات الرسمية الحديثة؟", a: "5 تغييرات" },
-        { q: "من هو اللاعب الذي سجل أسرع هدف في تاريخ كأس العالم؟", a: "هاكان شوكور" }
+        { q: "من هو اللاعب الذي سجل أسرع هدف في تاريخ كأس العالم؟", a: "هاكان شوكور" },
+        { q: "من هو اللاعب الملقب بالبرغوث؟", a: "ليونيل ميسي" },
+        { q: "ما هو النادي الملقب بالشياطين الحمر؟", a: "مانشستر يونايتد" },
+        { q: "من فاز بكأس العالم 2022؟", a: "الأرجنتين" },
+        { q: "من هو الهداف التاريخي لمنتخب البرتغال؟", a: "كريستيانو رونالدو" },
+        { q: "كم عدد لاعبي الفريق داخل الملعب؟", a: "11 لاعبًا" },
+        { q: "ما النادي الذي لعب له محمد صلاح؟", a: "ليفربول" },
+        { q: "ما النادي المصري الأكثر فوزًا بدوري أبطال إفريقيا؟", a: "الأهلي" },
+        { q: "من فاز بكأس العالم 2018؟", a: "فرنسا" },
+        { q: "من هو اللاعب الملقب بالظاهرة؟", a: "رونالدو نازاريو" },
+        { q: "ما لون البطاقة التي تعني الطرد؟", a: "الحمراء" },
+        { q: "من هو حارس مصر الملقب بالسد العالي؟", a: "عصام الحضري" },
+        { q: "أين أقيم كأس العالم 2022؟", a: "قطر" },
+        { q: "ما النادي الملقب بالملكي؟", a: "ريال مدريد" },
+        { q: "من هو أشهر لاعب ارتدى الرقم 10 مع الأرجنتين؟", a: "ليونيل ميسي" },
+        { q: "كم شوطًا في مباراة كرة القدم؟", a: "شوطان" },
+        { q: "ما مدة مباراة كرة القدم الأصلية؟", a: "90 دقيقة" },
+        { q: "ما النادي الملقب بالبلوز؟", a: "تشيلسي" },
+        { q: "ما جنسية زين الدين زيدان؟", a: "فرنسي" },
+        { q: "من فاز بكأس العالم 2014؟", a: "ألمانيا" },
+        { q: "ما اسم ملعب برشلونة الشهير؟", a: "كامب نو" },
+        { q: "من هو الهداف التاريخي لدوري أبطال أوروبا؟", a: "كريستيانو رونالدو" },
+        { q: "ما جنسية نيمار؟", a: "برازيلي" },
+        { q: "ما النادي الملقب بالريدز؟", a: "ليفربول" },
+        { q: "كم نقطة يحصل عليها الفريق عند الفوز؟", a: "3 نقاط" },
+        { q: "ما أكثر منتخب فاز بكأس العالم؟", a: "البرازيل" },
+        { q: "ما اسم بطولة المنتخبات الأوروبية؟", a: "كأس أمم أوروبا" },
+        { q: "من هو مدرب مانشستر سيتي السابق الشهير؟", a: "بيب جوارديولا" },
+        { q: "ما جنسية كيليان مبابي؟", a: "فرنسي" },
+        { q: "ما النادي الذي يلعب في ملعب سانتياغو برنابيو؟", a: "ريال مدريد" },
+        { q: "ما اسم الجائزة التي تمنح لأفضل لاعب في العالم؟", a: "الكرة الذهبية" },
+        { q: "من فاز بكأس العالم 2010؟", a: "إسبانيا" },
+        { q: "ما النادي الملقب بالجانرز؟", a: "أرسنال" },
+        { q: "ما جنسية لوكا مودريتش؟", a: "كرواتي" },
+        { q: "من كان قائد الأرجنتين في كأس العالم 2022؟", a: "ليونيل ميسي" },
+        { q: "ما المنتخب الملقب بالسامبا؟", a: "البرازيل" },
+        { q: "كم حكم ساحة يوجد داخل الملعب؟", a: "حكم واحد" },
+        { q: "من هو اللاعب الملقب بالفرعون المصري؟", a: "محمد صلاح" },
+        { q: "ما جنسية إيرلينج هالاند؟", a: "نرويجي" },
+        { q: "ما النادي الإسباني الآخر في مدينة مدريد بجانب ريال مدريد؟", a: "أتلتيكو مدريد" },
+        { q: "ما لون البطاقة التي تعني الإنذار؟", a: "الصفراء" },
+        { q: "من فاز بكأس أمم إفريقيا 2021؟", a: "السنغال" },
+        { q: "ما اسم ملعب الأهلي الشهير الذي يستضيف مبارياته؟", a: "استاد القاهرة الدولي" },
+        { q: "ما جنسية كريم بنزيما؟", a: "فرنسي" },
+        { q: "من هو اللاعب الملقب بالمايسترو الإسباني؟", a: "أندريس إنييستا" },
+        { q: "ما النادي الذي يلعب له هاري كين؟", a: "بايرن ميونخ" },
+        { q: "ما البطولة التي يتنافس فيها كبار أندية أوروبا؟", a: "دوري أبطال أوروبا" },
+        { q: "ما جنسية ساديو ماني؟", a: "سنغالي" },
+        { q: "من فاز بكأس العالم 2006؟", a: "إيطاليا" },
+        { q: "من أشهر من ارتدى الرقم 7 في ريال مدريد ومانشستر يونايتد؟", a: "كريستيانو رونالدو" },
+        { q: "ما النادي الملقب بالروسونيري؟", a: "إيه سي ميلان" },
+        { q: "من سجل هدف الفوز لإسبانيا في نهائي كأس العالم 2010؟", a: "أندريس إنييستا" },
+        { q: "من أول لاعب عربي فاز بدوري أبطال أوروبا؟", a: "رابح ماجر" },
+        { q: "كم مرة فازت البرازيل بكأس العالم؟", a: "5 مرات" },
+        { q: "من سجل هدف فرنسا الثاني في نهائي كأس العالم 1998؟", a: "إيمانويل بيتي" },
+        { q: "ما النادي الذي فاز بدوري أبطال أوروبا 2004؟", a: "بورتو" },
+        { q: "من سجل هدفًا بمقصية في نهائي دوري أبطال أوروبا 2018؟", a: "جاريث بيل" },
+        { q: "من كان حارس ألمانيا في كأس العالم 2014؟", a: "مانويل نوير" },
+        { q: "من فاز بالكرة الذهبية عام 2018؟", a: "لوكا مودريتش" },
+        { q: "من خسر نهائي كأس العالم 2014؟", a: "الأرجنتين" },
+        { q: "من مدرب ليستر سيتي عند الفوز بالدوري الإنجليزي 2016؟", a: "كلاوديو رانييري" },
+        { q: "من سجل الركلة الحاسمة لإيطاليا في نهائي كأس العالم 2006؟", a: "فابيو جروسو" },
+        { q: "ما النادي الذي فاز بدوري أبطال أوروبا 2005؟", a: "ليفربول" },
+        { q: "من سجل هاتريك في نهائي كأس العالم 2022؟", a: "كيليان مبابي" },
+        { q: "من أكثر لاعب مشاركة في تاريخ كأس العالم؟", a: "ليونيل ميسي" },
+        { q: "من أقصى البرازيل من كأس العالم 2010؟", a: "هولندا" },
+        { q: "من سجل هدف تشيلسي في نهائي دوري أبطال أوروبا 2012؟", a: "ديدييه دروجبا" },
+        { q: "من أول لاعب وصل إلى 5 كرات ذهبية؟", a: "ليونيل ميسي" },
+        { q: "من فاز بالدوري الإنجليزي موسم 2015-2016؟", a: "ليستر سيتي" },
+        { q: "من سجل هدف ألمانيا في الوقت الإضافي بنهائي 2014؟", a: "ماريو جوتزه" },
+        { q: "من خسر نهائي كأس العالم 2022؟", a: "فرنسا" },
+        { q: "من صاحب هدف يد الله؟", a: "دييجو مارادونا" },
+        { q: "ما آخر نادٍ لعب له أندريا بيرلو؟", a: "نيويورك سيتي" },
+        { q: "من مدرب برشلونة الذي حقق الثلاثية عام 2009؟", a: "بيب جوارديولا" },
+        { q: "ما الدولتان المستضيفتان لكأس العالم 2002؟", a: "كوريا الجنوبية واليابان" },
+        { q: "من سجل هدف الفوز لمانشستر يونايتد في نهائي دوري الأبطال 1999؟", a: "أولي جونار سولشاير" },
+        { q: "من فاز بدوري أبطال أوروبا 2013؟", a: "بايرن ميونخ" },
+        { q: "من هداف كأس العالم 2014؟", a: "خاميس رودريجيز" },
+        { q: "من فاز باليورو 2016؟", a: "البرتغال" },
+        { q: "من سجل هدف الفوز للبرتغال في نهائي اليورو 2016؟", a: "إيدير" },
+        { q: "من اللاعب الملقب بالساحر البرازيلي؟", a: "رونالدينيو" },
+        { q: "من فاز بدوري أبطال أوروبا 2010؟", a: "إنتر ميلان" },
+        { q: "من كان قائد إيطاليا في كأس العالم 2006؟", a: "فابيو كانافارو" },
+        { q: "من سجل هدف الأرجنتين الأول في نهائي كأس العالم 2022؟", a: "ليونيل ميسي" },
+        { q: "من فاز بكأس أمم إفريقيا 2019؟", a: "الجزائر" },
+        { q: "من صاحب أسرع هدف في تاريخ كأس العالم؟", a: "هاكان شوكور" },
+        { q: "ما النادي الملقب بالبيانكونيري؟", a: "يوفنتوس" },
+        { q: "من فاز بالكرة الذهبية عام 2006؟", a: "فابيو كانافارو" },
+        { q: "من فاز بكأس العالم 1998؟", a: "فرنسا" },
+        { q: "من سجل هدف الفوز لمانشستر سيتي في آخر جولة من الدوري الإنجليزي 2012؟", a: "سيرخيو أجويرو" },
+        { q: "من المدرب الذي فاز مع ريال مدريد بثلاثة ألقاب متتالية في دوري الأبطال؟", a: "زين الدين زيدان" },
+        { q: "من فاز بدوري أبطال أوروبا 2019؟", a: "ليفربول" },
+        { q: "من سجل هدف إنجلترا الشهير من منتصف الملعب في كأس العالم 1966؟", a: "لا يوجد هدف مشهور بهذه المواصفات" },
+        { q: "من هداف كأس العالم 2018؟", a: "هاري كين" },
+        { q: "من خسر نهائي اليورو 2020؟", a: "إنجلترا" },
+        { q: "من سجل هدفين لفرنسا في نهائي كأس العالم 1998؟", a: "زين الدين زيدان" },
+        { q: "من فاز بالدوري الإيطالي موسم 2022-2023؟", a: "نابولي" },
+        { q: "من أول لاعب مصري سجل في كأس العالم؟", a: "مجدي عبد الغني" },
+        { q: "من فاز بدوري أبطال أوروبا 2020؟", a: "بايرن ميونخ" },
+        { q: "من فاز بكأس العالم 1986؟", a: "الأرجنتين" },
+        { q: "من سجل هدف الفوز لريال مدريد في نهائي دوري الأبطال 2014؟", a: "جاريث بيل" },
+        { q: "من اللاعب الذي لعب لريال مدريد وبرشلونة؟", a: "لويس فيجو" },
+        { q: "من اللاعب الملقب بالقيصر الألماني؟", a: "فرانز بيكنباور" },
+        { q: "من اللاعب الذي اشتهر بالرقم 14 مع أرسنال؟", a: "تييري هنري" },
+        { q: "ما جنسية روبن فان بيرسي؟", a: "هولندي" },
+        { q: "من حارس مرمى ألمانيا في نهائي كأس العالم 2014؟", a: "مانويل نوير" },
+        { q: "من فاز بالكرة الذهبية عام 2005؟", a: "رونالدينيو" },
+        { q: "ما جنسية لويس سواريز؟", a: "أوروجواياني" },
+        { q: "من اللاعب الملقب بالجوهرة السوداء؟", a: "بيليه" },
+        { q: "من اللاعب الذي لعب لمانشستر يونايتد وريال مدريد ويوفنتوس؟", a: "كريستيانو رونالدو" },
+        { q: "من الحارس الإيطالي الذي فاز بكأس العالم 2006؟", a: "جانلويجي بوفون" },
+        { q: "ما جنسية باولو مالديني؟", a: "إيطالي" },
+        { q: "من سجل 5 أهداف في مباراة واحدة بدوري أبطال أوروبا أمام باير ليفركوزن؟", a: "ليونيل ميسي" },
+        { q: "من اللاعب الملقب بالفتى الذهبي؟", a: "واين روني" },
+        { q: "ما جنسية إدين هازارد؟", a: "بلجيكي" },
+        { q: "من فاز بالكرة الذهبية عام 2022؟", a: "كريم بنزيما" },
+        { q: "ما جنسية روبرت ليفاندوفسكي؟", a: "بولندي" },
+        { q: "من اللاعب الملقب بالأمير؟", a: "فرانشيسكو توتي" },
+        { q: "من اللاعب الذي ارتدى الرقم 8 في برشلونة واشتهر بالتمريرات؟", a: "أندريس إنييستا" },
+        { q: "ما جنسية ديفيد بيكهام؟", a: "إنجليزي" },
+        { q: "من سجل هدف الفوز لإسبانيا في نهائي يورو 2008؟", a: "فرناندو توريس" },
+        { q: "من اللاعب الملقب بالمدفعجي؟", a: "آلان شيرر" },
+        { q: "ما جنسية يايا توريه؟", a: "إيفواري" },
+        { q: "من سجل هدف الفوز لريال مدريد في نهائي دوري الأبطال 2022؟", a: "فينيسيوس جونيور" },
+        { q: "من فاز بالكرة الذهبية عام 2019؟", a: "ليونيل ميسي" },
+        { q: "ما جنسية تييري هنري؟", a: "فرنسي" },
+        { q: "من اللاعب الملقب بالنينجا؟", a: "رادجا ناينجولان" },
+        { q: "من سجل هدف مانشستر يونايتد في نهائي دوري الأبطال 2008؟", a: "كريستيانو رونالدو" },
+        { q: "من اللاعب الذي ارتدى الرقم 4 في ريال مدريد واشتهر بالدفاع؟", a: "سيرخيو راموس" },
+        { q: "ما جنسية فيرجيل فان دايك؟", a: "هولندي" },
+        { q: "من سجلا هدفي برشلونة في نهائي دوري الأبطال 2009؟", a: "صامويل إيتو وليونيل ميسي" },
+        { q: "ما جنسية سون هيونج مين؟", a: "كوري جنوبي" },
+        { q: "من فاز بالكرة الذهبية عام 2002؟", a: "رونالدو نازاريو" },
+        { q: "من اللاعب الذي سجل هدفًا في نهائي كأس العالم 2014؟", a: "ماريو جوتزه" },
+        { q: "ما جنسية أنطوان جريزمان؟", a: "فرنسي" },
+        { q: "من فاز بالكرة الذهبية عام 2010؟", a: "ليونيل ميسي" },
+        { q: "من اللاعب الملقب بالرسام؟", a: "أندريس إنييستا" },
+        { q: "ما جنسية زلاتان إبراهيموفيتش؟", a: "سويدي" },
+        { q: "من سجل هدف الفوز لريال مدريد في نهائي دوري الأبطال 2017؟", a: "كريستيانو رونالدو سجل هدفين" },
+        { q: "ما جنسية إيدين دجيكو؟", a: "بوسني" },
+        { q: "ما جنسية داني ألفيش؟", a: "برازيلي" },
+        { q: "من سجل هدف الفوز لمانشستر سيتي في نهائي دوري الأبطال 2023؟", a: "رودري" },
+        { q: "من اللاعب الملقب بالملك المصري؟", a: "محمد صلاح" },
+        { q: "كم عدد التبديلات المسموح بها عادةً في المباراة الرسمية؟", a: "5 تبديلات" },
+        { q: "ما اسم البطولة التي يتنافس فيها أبطال قارات العالم للأندية؟", a: "كأس العالم للأندية" },
+        { q: "في أي دولة يوجد نادي بايرن ميونخ؟", a: "ألمانيا" },
+        { q: "ما النادي الملقب بالذئاب في إيطاليا؟", a: "روما" },
+        { q: "كم عدد الحكام المساعدين الأساسيين عادةً؟", a: "حكمان مساعدان" },
+        { q: "من فاز بدوري أبطال أوروبا 2023؟", a: "مانشستر سيتي" },
+        { q: "ما اسم ملعب أتلتيكو مدريد؟", a: "سيفيتاس ميتروبوليتانو" },
+        { q: "في أي دولة يوجد نادي بنفيكا؟", a: "البرتغال" },
+        { q: "ما لقب منتخب إنجلترا؟", a: "الأسود الثلاثة" },
+        { q: "كم مدة الوقت الإضافي الكامل؟", a: "30 دقيقة" },
+        { q: "من فاز بالدوري الإنجليزي موسم 2023-2024؟", a: "مانشستر سيتي" },
+        { q: "ما اسم البطولة الأوروبية الثانية للأندية؟", a: "الدوري الأوروبي" },
+        { q: "في أي دولة يوجد نادي أياكس؟", a: "هولندا" },
+        { q: "من فاز بدوري أبطال إفريقيا 2023؟", a: "الأهلي المصري" },
+        { q: "ما اسم ملعب ليفربول؟", a: "أنفيلد" },
+        { q: "ما الدولة التي استضافت كأس العالم 1994؟", a: "الولايات المتحدة الأمريكية" },
+        { q: "ما الحد الأدنى لعدد لاعبي الفريق لاستمرار المباراة؟", a: "7 لاعبين" },
+        { q: "من فاز بدوري أبطال أوروبا 2024؟", a: "ريال مدريد" },
+        { q: "ما اسم بطولة المنتخبات الإفريقية؟", a: "كأس أمم إفريقيا" },
+        { q: "ما النادي الملقب بالروسونيري؟", a: "إيه سي ميلان" },
+        { q: "ما اسم ملعب مانشستر يونايتد؟", a: "أولد ترافورد" },
+        { q: "من فاز بأول نسخة من كأس العالم عام 1930؟", a: "أوروجواي" },
+        { q: "كم عدد اللاعبين الأساسيين في ركلات الترجيح للفريق؟", a: "اللاعبون المؤهلون من الفريق، وتُحدد القائمة وفق عدد اللاعبين الموجودين" },
+        { q: "من فاز بالدوري الإسباني موسم 2023-2024؟", a: "ريال مدريد" },
+        { q: "ما اسم ملعب أرسنال؟", a: "الإمارات" },
+        { q: "في أي دولة يوجد نادي إنتر ميلان؟", a: "إيطاليا" },
+        { q: "ما المنتخب الملقب بالطواحين؟", a: "هولندا" },
+        { q: "من فاز بدوري أبطال أوروبا 2018؟", a: "ريال مدريد" },
+        { q: "ما اسم تقنية مراجعة الحالات التحكيمية بالفيديو؟", a: "VAR" },
+        { q: "من فاز بكأس أمم إفريقيا 2017؟", a: "الكاميرون" },
+        { q: "كم نقطة يحصل عليها الفريق عند التعادل؟", a: "نقطة واحدة" },
+        { q: "من فاز بالدوري الفرنسي موسم 2022-2023؟", a: "باريس سان جيرمان" },
+        { q: "ما اسم ملعب يوفنتوس؟", a: "أليانز ستاديوم" },
+        { q: "ما المنتخب الملقب بالماتادور؟", a: "إسبانيا" },
+        { q: "من فاز بدوري أبطال أوروبا 2015؟", a: "برشلونة" },
+        { q: "ما اسم البطولة التي تجمع بطل دوري الأبطال وبطل الدوري الأوروبي؟", a: "كأس السوبر الأوروبي" },
+        { q: "في أي دولة يوجد نادي بوروسيا دورتموند؟", a: "ألمانيا" },
+        { q: "من فاز بكأس العالم 1978؟", a: "الأرجنتين" },
+        { q: "ما اسم ملعب مانشستر سيتي؟", a: "ملعب الاتحاد" },
+        { q: "من فاز بدوري أبطال إفريقيا 2024؟", a: "الأهلي المصري" },
+        { q: "ما عدد الأهداف المطلوب لتسجيل هاتريك؟", a: "3 أهداف" },
+        { q: "ما المنتخب الملقب بالديوك؟", a: "فرنسا" },
+        { q: "من فاز بدوري أبطال أوروبا 2012؟", a: "تشيلسي" },
+        { q: "كل كم سنة تقام بطولة كأس العالم؟", a: "كل 4 سنوات" },
+        { q: "في أي دولة يوجد نادي غلطة سراي؟", a: "تركيا" },
+        { q: "من فاز بكأس العالم للأندية 2022؟", a: "ريال مدريد" },
+        { q: "من فاز بكأس أمم إفريقيا 2006؟", a: "مصر" },
+        { q: "ما النادي الملقب بالبلوجرانا؟", a: "برشلونة" },
+        { q: "من سجل هدف الفوز لمصر في نهائي أمم إفريقيا 2008؟", a: "محمد أبو تريكة" },
+        { q: "من فاز بكأس العالم 2022؟", a: "الأرجنتين" },
+        { q: "من سجل هدف الفوز لبرشلونة في نهائي دوري الأبطال 2011؟", a: "ليونيل ميسي" },
+        { q: "ما المنتخب الذي فاز بكأس العالم 1958؟", a: "البرازيل" },
+        { q: "من هو اللاعب الذي سجل هدفًا شهيرًا بيده في كأس العالم 1986؟", a: "دييجو مارادونا" },
+        { q: "ما النادي الذي فاز بدوري أبطال أوروبا 2021؟", a: "تشيلسي" },
+        { q: "من فاز بالكرة الذهبية عام 2023؟", a: "ليونيل ميسي" },
+        { q: "ما جنسية جود بيلينغهام؟", a: "إنجليزي" },
+        { q: "من هو المدرب الذي قاد الأرجنتين للفوز بكأس العالم 2022؟", a: "ليونيل سكالوني" },
+        { q: "من فاز بكأس العالم 2022 بعد الفوز على فرنسا بركلات الترجيح؟", a: "الأرجنتين" }
     ];
 
     function shuffleArray(arr) {
@@ -992,6 +1386,7 @@
     let suspenseTimeout = null;
 
     // ضربات الجزاء
+    let penaltyZonesCount = 6;
     let p1Idx = 0;
     let p2Idx = 1;
     let p1Shots = [];
@@ -1002,21 +1397,38 @@
     let penaltyFinished = false;
     let penaltyWinnerSummary = "";
 
-    // مزاد الوقت (وقت مثبت للـ 3 جولات)
+    const penaltyZones6 = [
+        { label: "يمين علوي", icon: "↗️" },
+        { label: "وسط علوي", icon: "⬆️" },
+        { label: "يسار علوي", icon: "↖️" },
+        { label: "يمين سفلي", icon: "↘️" },
+        { label: "الوسط", icon: "🎯" },
+        { label: "يسار سفلي", icon: "↙️" }
+    ];
+
+    const penaltyZones3 = [
+        { label: "يمين", icon: "➡️" },
+        { label: "الوسط", icon: "🎯" },
+        { label: "يسار", icon: "⬅️" }
+    ];
+
+    // مزاد الوقت
     let auctionRound = 1;
     const AUCTION_MAX_ROUNDS = 3;
     let auctionDeck = [];
     let chosenAuctionDuration = null;
     let auctionPlayerIdx = -1;
 
-    // المندس الكروي
+    // اللاعب الخفي
     let impostorIdx = -1;
     let secretPlayer = "";
-    let revealIdx = 0;
+    let lastSecretPlayer = "";
+    let revealOrder = [];
+    let revealPos = 0;
     let cardOpened = false;
 
     let oneWordLap = 1;
-    const ONE_WORD_MAX_LAPS = 3;
+    const ONE_WORD_MAX_LAPS = 2;
     let oneWordPlayerIdx = 0;
 
     let questionPairs = [];
@@ -1029,9 +1441,9 @@
     let impostorGuessedCorrectly = false;
     let impostorPickedName = "";
 
-    // إعدادات لعبة خمن اللحظة
+    // إعدادات لعبة أسئلة كروية
     let triviaRound = 1;
-    const TRIVIA_MAX_ROUNDS = 3;
+    let triviaMaxRounds = 5;
     let triviaPool = [];
     let currentTrivia = null;
     let triviaSolvedCount = 0;
@@ -1103,7 +1515,7 @@
     function openGame(gamePageId) {
         if (gamePageId === 'pageImpostor') {
             if (players.length < 3) {
-                alert("لعبة المندس الكروي تحتاج 3 لاعبين على الأقل.");
+                alert("لعبة اللاعب الخفي تحتاج 3 لاعبين على الأقل.");
                 return;
             }
             initImpostorGame();
@@ -1146,6 +1558,7 @@
 
     // --- ضربات الجزاء ---
     function initPenaltyGame() {
+        penaltyZonesCount = 6;
         p1Idx = 0;
         p2Idx = players.length > 1 ? 1 : 0;
         p1Shots = [];
@@ -1157,10 +1570,30 @@
         penaltyWinnerSummary = "";
 
         document.getElementById('roleConflictAlert').classList.add('hidden');
-        document.getElementById('penStatusBadge').innerText = "اختيار اللاعبين";
-        document.getElementById('penaltySetup').classList.remove('hidden');
+        document.getElementById('penStatusBadge').innerText = "اختيار النظام";
+        document.getElementById('penaltyModeStep').classList.remove('hidden');
+        document.getElementById('penaltySetup').classList.add('hidden');
         document.getElementById('penaltyPlayArea').classList.add('hidden');
+    }
+
+    function selectPenaltyZonesCount(count) {
+        penaltyZonesCount = count;
+        document.getElementById('penStatusBadge').innerText = `اختيار اللاعبين (${count} أماكن)`;
+        document.getElementById('penaltyModeStep').classList.add('hidden');
+        document.getElementById('penaltySetup').classList.remove('hidden');
         renderPenSelectors();
+        renderPenaltyZonesButtons();
+    }
+
+    function renderPenaltyZonesButtons() {
+        const zones = penaltyZonesCount === 3 ? penaltyZones3 : penaltyZones6;
+        document.getElementById('shooterZonesGrid').innerHTML = zones.map(z => `
+            <button class="zone-btn" onclick="recordShooterAngle('${z.label}')">${z.icon} ${z.label}</button>
+        `).join('');
+
+        document.getElementById('keeperZonesGrid').innerHTML = zones.map(z => `
+            <button class="zone-btn secondary" onclick="recordKeeperAngle('${z.label}')">${z.icon} ${z.label}</button>
+        `).join('');
     }
 
     function showRoleConflict(msg) {
@@ -1221,7 +1654,7 @@
 
     function startPenaltyShootout() {
         if (p1Idx === p2Idx) {
-            showRoleConflict("المسدس والحارس لا يمكن أن يكونا نفس اللاعب.");
+            showRoleConflict("المسدد والحارس لا يمكن أن يكونا نفس اللاعب.");
             return;
         }
         hideRoleConflict();
@@ -1400,7 +1833,7 @@
         preparePenTurn();
     }
 
-    // --- مزاد الوقت (وقت مثبت على الجولات الـ 3 بالكامل) ---
+    // --- مزاد الوقت ---
     function initTimeAuctionGame() {
         clearInterval(activeTimer);
         auctionRound = 1;
@@ -1472,7 +1905,7 @@
         }
     }
 
-    // --- المندس الكروي ---
+    // --- اللاعب الخفي ---
     function hideAllImpStages() {
         [
             'impRevealStage',
@@ -1486,18 +1919,30 @@
         ].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
 
+    function pickSecretPlayerWithRareRepeat() {
+        if (lastSecretPlayer && Math.random() < 0.01) {
+            return lastSecretPlayer;
+        }
+        const candidates = footballPlayers.filter(name => name !== lastSecretPlayer);
+        const pool = candidates.length > 0 ? candidates : footballPlayers;
+        return shuffleArray(pool)[0];
+    }
+
     function initImpostorGame() {
         clearImpTimers();
-        revealIdx = 0;
+        revealOrder = shuffleArray(players.map((_, idx) => idx));
+        revealPos = 0;
         impostorIdx = Math.floor(Math.random() * players.length);
-        secretPlayer = shuffleArray(footballPlayers)[0];
+        secretPlayer = pickSecretPlayerWithRareRepeat();
+        lastSecretPlayer = secretPlayer;
+
         votesMap = {};
         suspicionLocked = false;
         impostorGuessedCorrectly = false;
         impostorPickedName = "";
 
         hideAllImpStages();
-        document.getElementById('impStageBadge').innerText = "كشف الأدوار";
+        document.getElementById('impStageBadge').innerText = "كشف الأدوار (عشوائي)";
         document.getElementById('impRevealStage').classList.remove('hidden');
         prepareImpRevealCard();
     }
@@ -1506,7 +1951,8 @@
         cardOpened = false;
         const card = document.getElementById('impSecretCard');
         card.className = 'secret-box';
-        document.getElementById('impRevealPlayerName').innerText = players[revealIdx].name;
+        const currentPlayerIdx = revealOrder[revealPos];
+        document.getElementById('impRevealPlayerName').innerText = players[currentPlayerIdx].name;
         document.getElementById('impSecretPrompt').classList.remove('hidden');
         document.getElementById('impSecretDetails').classList.add('hidden');
         document.getElementById('impNextRevealBtn').classList.add('hidden');
@@ -1517,28 +1963,32 @@
         cardOpened = true;
         const card = document.getElementById('impSecretCard');
         const details = document.getElementById('impSecretDetails');
+        const currentPlayerIdx = revealOrder[revealPos];
+
         document.getElementById('impSecretPrompt').classList.add('hidden');
         details.classList.remove('hidden');
 
-        if (revealIdx === impostorIdx) {
+        if (currentPlayerIdx === impostorIdx) {
             card.classList.add('impostor');
             details.innerHTML = `
-                <div style="color: var(--neon-red); font-weight: 900;">🕵️‍♂️ أنت المندس!</div>
+                <div style="color: var(--neon-red); font-weight: 900;">🕵️‍♂️ أنت اللاعب الخفي!</div>
                 <div class="big-word">مثّل أنك تعرف اللاعب</div>
             `;
         } else {
+            const meta = getPlayerMeta(secretPlayer);
             card.classList.add('revealed');
             details.innerHTML = `
                 <div style="color: var(--neon-green); font-weight: 900;">⚽ اللاعب السري</div>
                 <div class="big-word">${secretPlayer}</div>
+                <div class="player-meta-pill">${meta.status} • ${meta.team} • المركز: ${meta.pos}</div>
             `;
         }
         document.getElementById('impNextRevealBtn').classList.remove('hidden');
     }
 
     function advanceImpReveal() {
-        revealIdx++;
-        if (revealIdx < players.length) {
+        revealPos++;
+        if (revealPos < revealOrder.length) {
             prepareImpRevealCard();
         } else {
             hideAllImpStages();
@@ -1551,7 +2001,7 @@
         oneWordLap = 1;
         oneWordPlayerIdx = 0;
         hideAllImpStages();
-        document.getElementById('impStageBadge').innerText = "كلمة واحدة (3 لفات)";
+        document.getElementById('impStageBadge').innerText = "كلمة واحدة (لفتين)";
         document.getElementById('impOneWordStage').classList.remove('hidden');
         renderOneWordTurn();
     }
@@ -1675,13 +2125,13 @@
             } else {
                 startImpostorCountdown321();
             }
-        }, 2000);
+        }, 1000);
     }
 
     function startImpostorCountdown321() {
         clearImpTimers();
         hideAllImpStages();
-        document.getElementById('impStageBadge').innerText = "كشف المهندس";
+        document.getElementById('impStageBadge').innerText = "كشف اللاعب الخفي";
         document.getElementById('impRevealImpostorStage').classList.remove('hidden');
 
         let count = 3;
@@ -1701,7 +2151,7 @@
             } else {
                 clearInterval(activeTimer);
                 numEl.classList.add('hidden');
-                idEl.innerText = `المهندس الكروي هو: ${players[impostorIdx].name}`;
+                idEl.innerText = `اللاعب الخفي هو: ${players[impostorIdx].name}`;
                 idEl.classList.remove('hidden');
                 goBtn.classList.remove('hidden');
             }
@@ -1713,6 +2163,11 @@
         hideAllImpStages();
         document.getElementById('impStageBadge').innerText = "اختيار اللاعب السري";
         document.getElementById('impCircleGuessStage').classList.remove('hidden');
+
+        // المركز والمنتخب مخفيان وقت التخمين، وتظهر فقط حالة اللاعب (حالي 🩶 أو أيقون / معتزل ⭐)
+        const meta = getPlayerMeta(secretPlayer);
+        document.getElementById('impCirclePlayerName').innerText = "المركز والمنتخب: مخفيان";
+        document.getElementById('impCircleMetaBadge').innerText = meta.status;
 
         const distractors = shuffleArray(footballPlayers.filter(name => name !== secretPlayer)).slice(0, 9);
         const tenOptions = shuffleArray([secretPlayer, ...distractors]);
@@ -1750,30 +2205,45 @@
         impostorPickedName = pickedName;
         impostorGuessedCorrectly = (pickedName === secretPlayer);
 
-        if (impostorGuessedCorrectly) {
-            addPoints(impostorIdx, 200);
-        }
-
         const rightGuessers = [];
         players.forEach((p, idx) => {
-            if (votesMap[idx] === impostorIdx) {
+            if (idx !== impostorIdx && votesMap[idx] === impostorIdx) {
                 addPoints(idx, 200);
                 rightGuessers.push(p.name);
             }
         });
 
+        const nobodySuspectedImpostor = (rightGuessers.length === 0);
+        let impEarned = 0;
+        if (impostorGuessedCorrectly) impEarned += 200;
+        if (nobodySuspectedImpostor) impEarned += 50;
+
+        if (impEarned > 0) {
+            addPoints(impostorIdx, impEarned);
+        }
+
         hideAllImpStages();
         document.getElementById('impStageBadge').innerText = "النتيجة النهائية";
         document.getElementById('impFinalResultStage').classList.remove('hidden');
 
+        const meta = getPlayerMeta(secretPlayer);
         const impName = players[impostorIdx].name;
-        const impPtsText = impostorGuessedCorrectly
-            ? `المهندس (${impName}) اختار (${pickedName}) بشكل صحيح وحصل على +200 نقطة.`
-            : `المهندس (${impName}) اختار (${pickedName}) بينما اللاعب السري كان (${secretPlayer}) وحصل على 0 نقطة.`;
+        const playerInfoSummary = `${secretPlayer} • ${meta.team} • ${meta.pos} • ${meta.status}`;
+        let impPtsText = "";
+
+        if (impostorGuessedCorrectly && nobodySuspectedImpostor) {
+            impPtsText = `اللاعب الخفي (${impName}) عرف اللاعب السري (${playerInfoSummary}) ومحدش شك فيه نهائياً! حصل على +250 نقطة (200 + 50 مكافأة تخفّي).`;
+        } else if (impostorGuessedCorrectly) {
+            impPtsText = `اللاعب الخفي (${impName}) اختار (${playerInfoSummary}) بشكل صحيح وحصل على +200 نقطة.`;
+        } else if (nobodySuspectedImpostor) {
+            impPtsText = `اللاعب الخفي (${impName}) لم يعرف اللاعب السري (كان ${playerInfoSummary})، لكن محدش شك فيه فحصل على +50 نقطة مكافأة تخفّي.`;
+        } else {
+            impPtsText = `اللاعب الخفي (${impName}) اختار (${pickedName}) بينما اللاعب السري كان (${playerInfoSummary}) وحصل على 0 نقطة.`;
+        }
 
         const votersPtsText = rightGuessers.length > 0
-            ? `من توقعوا المهندس صح (+200 نقطة): ${rightGuessers.join('، ')}.`
-            : `لم يتوقع أحد المهندس بشكل صحيح (0 نقطة للجميع).`;
+            ? `من توقعوا اللاعب الخفي صح (+200 نقطة): ${rightGuessers.join('، ')}.`
+            : `لم يتوقع أحد اللاعب الخفي بشكل صحيح (0 نقطة للجميع).`;
 
         document.getElementById('impFinalDetails').innerHTML = `
             <div>${impPtsText}</div>
@@ -1781,13 +2251,37 @@
         `;
     }
 
-    // --- إعدادات لعبة خمن اللحظة ---
+    // --- إعدادات لعبة أسئلة كروية ---
     function initTriviaGame() {
         triviaRound = 1;
         triviaSolvedCount = 0;
+        triviaPool = [];
+        currentTrivia = null;
 
-        triviaPool = shuffleArray(triviaQuestions).slice(0, TRIVIA_MAX_ROUNDS);
+        document.getElementById('triviaRoundBadge').innerText = "اختيار العدد";
+        document.getElementById('triviaCountStep').classList.remove('hidden');
+        document.getElementById('triviaActiveArea').classList.add('hidden');
+        document.getElementById('triviaEndArea').classList.add('hidden');
+    }
 
+    function startTriviaWithCount(count) {
+        triviaMaxRounds = count;
+        triviaRound = 1;
+        triviaSolvedCount = 0;
+
+        const seenQuestions = new Set();
+        const uniquePool = triviaQuestions.filter(item => {
+            const key = item.q.trim();
+            if (seenQuestions.has(key)) return false;
+            seenQuestions.add(key);
+            return true;
+        });
+
+        const shuffledOnce = shuffleArray(uniquePool);
+        const shuffledTwice = shuffleArray(shuffledOnce);
+        triviaPool = shuffledTwice.slice(0, triviaMaxRounds);
+
+        document.getElementById('triviaCountStep').classList.add('hidden');
         document.getElementById('triviaActiveArea').classList.remove('hidden');
         document.getElementById('triviaEndArea').classList.add('hidden');
 
@@ -1803,7 +2297,7 @@
 
     function renderTriviaRound() {
         document.getElementById('triviaRoundBadge').innerText =
-            `لغز ${triviaRound} / ${TRIVIA_MAX_ROUNDS}`;
+            `سؤال ${triviaRound} / ${triviaMaxRounds}`;
 
         currentTrivia = triviaPool[triviaRound - 1];
 
@@ -1822,7 +2316,7 @@
             triviaSolvedCount++;
         }
 
-        if (triviaRound < TRIVIA_MAX_ROUNDS) {
+        if (triviaRound < triviaMaxRounds) {
             triviaRound++;
             renderTriviaRound();
         } else {
@@ -1830,7 +2324,7 @@
             document.getElementById('triviaEndArea').classList.remove('hidden');
 
             document.getElementById('triviaSummaryDetail').innerText =
-                `تمت الإجابة على ${triviaSolvedCount} من أصل ${TRIVIA_MAX_ROUNDS} ألغاز.`;
+                `تمت الإجابة على ${triviaSolvedCount} من أصل ${triviaMaxRounds} أسئلة.`;
         }
     }
 
