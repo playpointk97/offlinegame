@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AHMED GAMES | Kora Showdown</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060a12;
+            --card-bg: rgba(15, 24, 44, 0.88);
+            --neon-green: #00ff88;
+            --neon-blue: #00d4ff;
+            --neon-red: #ff2a5f;
+            --gold: #ffcc00;
+            --text-main: #ffffff;
+            --text-muted: #8fa1bd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #122647 0%, var(--bg-dark) 82%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .pitch-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 136, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.035) 1px, transparent 1px);
+            background-size: 42px 42px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(6, 10, 18, 0.94);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-wrap {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 1.02rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-indicator {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .page {
+            display: none;
+            width: 94%;
+            max-width: 540px;
+            margin: 22px auto;
+            flex: 1;
+            animation: pageFade 0.28s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--neon-green);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--neon-blue);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 0.98rem;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--neon-green);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--neon-green), #00b862);
+            color: #04120b;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, var(--neon-red), #b50032);
+            color: #fff;
+        }
+
+        button.gold-btn {
+            background: linear-gradient(135deg, var(--gold), #e09f00);
+            color: #140e00;
+        }
+
+        button.picked-green {
+            background: linear-gradient(135deg, var(--neon-green), #00a859) !important;
+            color: #04120b !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.65);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .player-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .player-chip {
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid rgba(0, 212, 255, 0.32);
+            padding: 6px 13px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+
+        .player-chip.disabled-role {
+            opacity: 0.45;
+            border-color: rgba(255, 42, 95, 0.4);
+            background: rgba(255, 42, 95, 0.08);
+        }
+
+        .remove-btn {
+            color: var(--neon-red);
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        .alert-banner {
+            background: rgba(255, 42, 95, 0.14);
+            border: 1px solid var(--neon-red);
+            color: #ff9ab2;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .time-choices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .time-choice-btn {
+            padding: 14px 8px;
+            font-size: 1rem;
+            font-weight: 900;
+            border-radius: 14px;
+        }
+
+        .game-tile {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 212, 255, 0.24);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.22s;
+        }
+
+        .game-tile:hover {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .game-tile .icon {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .game-tile .desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .pen-scoreboard {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pen-player-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .pen-player-name {
+            font-weight: 900;
+            font-size: 0.95rem;
+            min-width: 95px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pen-boxes {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pen-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+        }
+
+        .pen-box.goal {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--neon-green);
+        }
+
+        .pen-box.miss {
+            border-color: var(--neon-red);
+            background: rgba(255, 42, 95, 0.15);
+            color: var(--neon-red);
+        }
+
+        .goal-box {
+            background: rgba(0, 255, 136, 0.06);
+            border: 2px solid rgba(0, 255, 136, 0.35);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .zone-btn {
+            padding: 12px 6px;
+            font-size: 0.85rem;
+        }
+
+        .secret-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 2px dashed var(--neon-blue);
+            border-radius: 16px;
+            padding: 28px 18px;
+            text-align: center;
+            margin: 14px 0;
+            cursor: pointer;
+        }
+
+        .secret-box.revealed {
+            border-style: solid;
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 136, 0.08);
+        }
+
+        .secret-box.impostor {
+            border-style: solid;
+            border-color: var(--neon-red);
+            background: rgba(255, 42, 95, 0.12);
+        }
+
+        .big-word {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 8px 0;
+        }
+
+        .timer-box {
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--gold);
+            margin: 10px 0;
+        }
+
+        .spinner-ring-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0 16px;
+        }
+
+        .spinner-ring {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.12);
+            border-top-color: var(--neon-green);
+            border-right-color: var(--neon-blue);
+            animation: spinCircle 1.25s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        @keyframes spinCircle {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .options-10-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .option-10-btn {
+            padding: 10px 8px;
+            font-size: 0.86rem;
+            border-radius: 12px;
+        }
+
+        .summary-box {
+            background: rgba(255, 204, 0, 0.08);
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 11px 14px;
+            border-radius: 12px;
+            border-right: 4px solid var(--neon-green);
+            margin-bottom: 8px;
+        }
+
+        .score-pts {
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="pitch-bg"></div>
+
+<header>
+    <div class="brand-wrap">
+        <div class="brand">⚽ AHMED GAMES</div>
+        <div class="page-indicator" id="pageIndicator">صفحة اللاعبين</div>
+    </div>
+    <div class="nav-actions">
+        <button class="nav-btn active" id="navSetup" onclick="navigateTo('pageSetup')">اللاعبون</button>
+        <button class="nav-btn" id="navHub" onclick="navigateTo('pageHub')">الألعاب</button>
+        <button class="nav-btn" id="navScores" onclick="navigateTo('pageScores')">النتائج</button>
+    </div>
+</header>
+
+<!-- صفحة 1: اللاعبون -->
+<section id="pageSetup" class="page active">
+    <div class="card">
+        <h2>
+            <span>👥 قائمة اللاعبين</span>
+            <span class="badge" id="playerCountBadge">0 لاعبين</span>
+        </h2>
+
+        <div class="input-group">
+            <input type="text" id="playerNameInput" placeholder="اكتب اسم لاعب..." maxlength="16" onkeypress="if(event.key==='Enter') addPlayer()">
+            <button onclick="addPlayer()">إضافة +</button>
+        </div>
+
+        <div id="emptyPlayersMsg" class="empty-state">
+            لا يوجد لاعبون حالياً (العدد: 0). أضف أسماءكم مرة واحدة وسيحفظها المتصفح تلقائياً.
+        </div>
+
+        <div class="player-list" id="playerList"></div>
+
+        <div style="display: flex; gap: 8px;">
+            <button class="secondary" onclick="clearSavedPlayers()">مسح القائمة</button>
+            <button style="flex: 1;" onclick="goToGamesHub()">الانتقال إلى صفحة الألعاب ⬅️</button>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 2: مركز الألعاب -->
+<section id="pageHub" class="page">
+    <div class="card">
+        <h2>
+            <span>🎮 اختر اللعبة</span>
+            <span class="badge" id="hubPlayersCount">0 لاعبين</span>
+        </h2>
+
+        <div class="games-grid">
+            <div class="game-tile" onclick="openGame('pagePenalty')">
+                <div class="icon">🥅</div>
+                <strong>ضربات الجزاء</strong>
+                <div class="desc">تبادل تسديد وصد • 5 ضربات + ضربة بضربة</div>
+            </div>
+
+            <div class="game-tile" onclick="openGame('pageTimeAuction')">
+                <div class="icon">⏳</div>
+                <strong>مزاد الوقت</strong>
+                <div class="desc">وقت ثابت لـ 3 جولات • 🔀 عشوائي</div>
+            </div>
+
+            <div class="game-tile" onclick="openGame('pageImpostor')">
+                <div class="icon">🕵️‍♂️</div>
+                <strong>المندس الكروي</strong>
+                <div class="desc">3+ لاعبين • +55 لاعب 🔀 عشوائي</div>
+            </div>
+
+            <div class="game-tile" onclick="openGame('pageTrivia')">
+                <div class="icon">🧠</div>
+                <strong>خمن اللحظة</strong>
+                <div class="desc">+55 سؤال كروي • 🔀 عشوائي • 3 جولات</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 3: ضربات الجزاء الحقيقية -->
+<section id="pagePenalty" class="page">
+    <div class="card">
+        <h2>
+            <span>🥅 ضربات الجزاء</span>
+            <span class="badge" id="penStatusBadge">اختيار اللاعبين</span>
+        </h2>
+
+        <div id="penaltySetup">
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 10px;">
+                اختر المسدد (يبدأ بالتسديد في الضربة 1) والحارس (يبدأ بالصد في الضربة 1):
+            </p>
+
+            <div id="roleConflictAlert" class="alert-banner hidden"></div>
+
+            <div style="margin-bottom: 10px;">
+                <div style="font-size: 0.85rem; margin-bottom: 6px; color: var(--neon-green);">⚽ المسدد:</div>
+                <div id="p1Select" class="player-list"></div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <div style="font-size: 0.85rem; margin-bottom: 6px; color: var(--neon-blue);">🧤 الحارس:</div>
+                <div id="p2Select" class="player-list"></div>
+            </div>
+
+            <button style="width: 100%;" onclick="startPenaltyShootout()">بدء ضربات الجزاء ⬅️</button>
+        </div>
+
+        <div id="penaltyPlayArea" class="hidden">
+            <div class="pen-scoreboard" id="penScoreboard"></div>
+
+            <div id="penShooterBox">
+                <div class="goal-box" style="text-align: center;">
+                    <div style="font-size: 0.82rem; color: var(--gold);">📱 التليفون الآن مع المسدد</div>
+                    <div style="font-size: 1.18rem; font-weight: 900; color: var(--neon-green); margin-top: 4px;">
+                        المسدس: <span id="activeShooterName"></span> (ضد الحارس <span id="activeKeeperName"></span>)
+                    </div>
+                    <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
+                        اختر زاوية التسديد ثم سلّم التليفون للحارس:
+                    </div>
+                </div>
+                <div class="zones-grid">
+                    <button class="zone-btn" onclick="recordShooterAngle('يمين علوي')">↗️ يمين علوي</button>
+                    <button class="zone-btn" onclick="recordShooterAngle('وسط علوي')">⬆️ وسط علوي</button>
+                    <button class="zone-btn" onclick="recordShooterAngle('شمال علوي')">↖️ شمال علوي</button>
+                    <button class="zone-btn" onclick="recordShooterAngle('يمين سفلي')">↘️ يمين سفلي</button>
+                    <button class="zone-btn" onclick="recordShooterAngle('الوسط')">🎯 الوسط</button>
+                    <button class="zone-btn" onclick="recordShooterAngle('شمال سفلي')">↙️ شمال سفلي</button>
+                </div>
+            </div>
+
+            <div id="penKeeperBox" class="hidden">
+                <div class="goal-box" style="text-align: center;">
+                    <div style="font-size: 0.82rem; color: var(--neon-blue);">🧤 دور الحارس الآن</div>
+                    <div style="font-size: 1.18rem; font-weight: 900; margin-top: 4px;">
+                        الحارس: <span id="keeperActionName"></span>
+                    </div>
+                    <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
+                        المسدس صوّب بالفعل! اختر زاوية الصد:
+                    </div>
+                </div>
+                <div class="zones-grid">
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('يمين علوي')">↗️ يمين علوي</button>
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('وسط علوي')">⬆️ وسط علوي</button>
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('شمال علوي')">↖️ شمال علوي</button>
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('يمين سفلي')">↘️ يمين سفلي</button>
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('الوسط')">🎯 الوسط</button>
+                    <button class="zone-btn secondary" onclick="recordKeeperAngle('شمال سفلي')">↙️ شمال سفلي</button>
+                </div>
+            </div>
+
+            <div id="penStepResult" class="hidden">
+                <div class="summary-box">
+                    <div id="penStepTitle" style="font-size: 1.15rem; font-weight: 900;"></div>
+                    <div id="penStepDesc" style="margin-top: 6px; font-size: 0.9rem; color: var(--text-muted);"></div>
+                </div>
+                <button id="penNextBtn" style="width: 100%;" onclick="continuePenaltyFlow()">الضربة التالية ⬅️</button>
+            </div>
+
+            <div id="penMatchOverBox" class="hidden">
+                <div class="summary-box">
+                    <div style="font-size: 1.25rem; font-weight: 900; color: var(--gold);">🏆 انتهت ضربات الجزاء!</div>
+                    <div id="penChampionText" style="margin-top: 8px; font-size: 1.05rem; font-weight: 700;"></div>
+                </div>
+                <button style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 4: مزاد الوقت -->
+<section id="pageTimeAuction" class="page">
+    <div class="card">
+        <h2>
+            <span>⏳ مزاد الوقت 🔀</span>
+            <span class="badge" id="auctionRoundBadge">جولة 1 / 3</span>
+        </h2>
+
+        <div id="auctionTimeStep">
+            <div class="goal-box" style="text-align: center;">
+                <div style="font-size: 0.85rem; color: var(--neon-blue);">تثبيت الوقت لجميع جولات المزاد الـ 3</div>
+                <div style="font-size: 1.02rem; font-weight: 900; margin-top: 6px;">
+                    اختر الوقت الذي سيُثبّت على الثلاثة أسئلة:
+                </div>
+            </div>
+            <div class="time-choices-grid">
+                <button class="time-choice-btn" onclick="selectAuctionDuration(5)">5 ثواني</button>
+                <button class="time-choice-btn secondary" onclick="selectAuctionDuration(10)">10 ثواني</button>
+                <button class="time-choice-btn gold-btn" onclick="selectAuctionDuration(15)">15 ثانية</button>
+            </div>
+        </div>
+
+        <div id="auctionActiveArea" class="hidden">
+            <div class="goal-box" style="text-align: center;">
+                <div style="font-size: 0.82rem; color: var(--gold);">
+                    الوقت المثبت للـ 3 جولات: <strong id="lockedAuctionSecLabel"></strong>
+                </div>
+                <div id="auctionChallengeText" style="font-size: 1.12rem; font-weight: 900; margin-top: 8px;"></div>
+            </div>
+
+            <div id="auctionPlayerStep">
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 10px;">اختر المتحدي:</p>
+                <div id="auctionPlayersGrid" class="games-grid"></div>
+            </div>
+
+            <div id="auctionCountdownStep" class="hidden" style="text-align: center;">
+                <div>المتحدي: <strong id="auctionChallengerName" style="color: var(--neon-green);"></strong></div>
+                <div class="timer-box" id="auctionTimer">0.0</div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button onclick="finishAuctionRound(true)">✅ نجح (+100)</button>
+                    <button class="danger" onclick="finishAuctionRound(false)">❌ فشل (-50)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="auctionEndArea" class="hidden">
+            <div class="summary-box">
+                <div style="font-size: 1.2rem; font-weight: 900; color: var(--gold);">انتهى مزاد الوقت!</div>
+                <div id="auctionEndSummary" style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button style="width: 100%;" onclick="initTimeAuctionGame()">جولة مزاد جديدة (تغيير الوقت) 🔄</button>
+                <button class="secondary" style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 5: المندس الكروي -->
+<section id="pageImpostor" class="page">
+    <div class="card">
+        <h2>
+            <span>🕵️‍♂️ المندس الكروي 🔀</span>
+            <span class="badge" id="impStageBadge">كشف الأدوار</span>
+        </h2>
+
+        <div id="impRevealStage">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                دور اللاعب: <strong id="impRevealPlayerName" style="color: var(--gold);"></strong>
+            </p>
+            <div id="impSecretCard" class="secret-box" onclick="toggleImpSecretCard()">
+                <div id="impSecretPrompt">👆 اضغط لكشف بطاقتك السرية</div>
+                <div id="impSecretDetails" class="hidden"></div>
+            </div>
+            <button id="impNextRevealBtn" class="hidden" style="width: 100%;" onclick="advanceImpReveal()">التالي ⬅️</button>
+        </div>
+
+        <div id="impModeChooseStage" class="hidden" style="text-align: center;">
+            <div class="summary-box">
+                <div style="font-size: 1.25rem; font-weight: 900; color: var(--neon-green);">🔥 حان وقت المواجهة!</div>
+                <div style="margin-top: 6px; font-size: 0.9rem; color: var(--text-muted);">اختر طريقة المواجهة بين اللاعبين:</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button onclick="startOneWordRounds()">💬 كلمة واحدة (3 لفات)</button>
+                <button class="secondary" onclick="startInterrogations()">❓ أسئلة بين اللاعبين (عشوائي)</button>
+            </div>
+        </div>
+
+        <div id="impOneWordStage" class="hidden" style="text-align: center;">
+            <div class="goal-box">
+                <div style="font-size: 0.82rem; color: var(--neon-blue);" id="oneWordLapLabel">اللفة 1 / 3</div>
+                <div style="font-size: 1.55rem; font-weight: 900; color: var(--gold); margin: 8px 0;" id="oneWordCurrentPlayer"></div>
+                <div style="font-size: 0.88rem; color: var(--text-muted);">قل كلمة واحدة عن اللاعب السري</div>
+            </div>
+            <button style="width: 100%;" onclick="confirmOneWordTurn()">تم ⬅️</button>
+        </div>
+
+        <div id="impQuestionsStage" class="hidden" style="text-align: center;">
+            <div class="goal-box">
+                <div style="font-size: 0.82rem; color: var(--neon-blue);" id="qProgressLabel">سؤال 1 / 6</div>
+                <div style="font-size: 1.25rem; font-weight: 900; margin-top: 10px; line-height: 1.6;" id="currentQuestionPairText"></div>
+            </div>
+            <button id="nextQuestionPairBtn" style="width: 100%;" onclick="advanceQuestionPair()">السؤال التالي ⬅️</button>
+            <button id="questionsDoneOkBtn" class="gold-btn hidden" style="width: 100%;" onclick="enterSuspicionVoting()">موافق ⬅️</button>
+        </div>
+
+        <div id="impSuspicionStage" class="hidden" style="text-align: center;">
+            <div class="goal-box">
+                <div style="font-size: 0.85rem; color: var(--gold);">📱 أدّي التليفون لـ <strong id="voterTurnName" style="color:var(--neon-green);"></strong></div>
+                <div style="font-size: 1.25rem; font-weight: 900; margin-top: 8px;">شاكك في مين؟</div>
+            </div>
+            <div id="suspicionChoicesGrid" class="games-grid"></div>
+        </div>
+
+        <div id="impRevealImpostorStage" class="hidden" style="text-align: center;">
+            <div class="summary-box">
+                <div style="font-size: 1.25rem; font-weight: 900; color: var(--neon-red);">🕵️‍♂️ المهندس الكروي</div>
+                <div class="timer-box" id="impCountdown321">3</div>
+                <div id="impIdentityReveal" class="hidden" style="font-size: 1.45rem; font-weight: 900; color: var(--gold); margin-top: 8px;"></div>
+            </div>
+            <button id="goToCircleBtn" class="hidden" style="width: 100%;" onclick="enterImpostorCircle()">الانتقال إلى الدائرة ⬅️</button>
+        </div>
+
+        <div id="impCircleGuessStage" class="hidden" style="text-align: center;">
+            <div class="goal-box">
+                <div style="font-size: 0.82rem; color: var(--neon-blue);">دور المهندس: اختر اللاعب السري من الـ 10 اختيارات</div>
+                <div class="timer-box" id="imp20SecTimer">20.0</div>
+                <div class="spinner-ring-wrap">
+                    <div class="spinner-ring">⚽</div>
+                </div>
+            </div>
+            <div id="imp10OptionsGrid" class="options-10-grid"></div>
+        </div>
+
+        <div id="impFinalResultStage" class="hidden" style="text-align: center;">
+            <div class="summary-box">
+                <div style="font-size: 1.25rem; font-weight: 900; color: var(--gold);">🏁 انتهت جولة المندس الكروي!</div>
+                <div id="impFinalDetails" style="margin-top: 10px; font-size: 0.95rem; line-height: 1.7;"></div>
+            </div>
+            <button style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 6: خمن اللحظة -->
+<section id="pageTrivia" class="page">
+    <div class="card">
+        <h2>
+            <span>🧠 خمن اللحظة 🔀</span>
+            <span class="badge" id="triviaRoundBadge">لغز 1 / 3</span>
+        </h2>
+
+        <div id="triviaActiveArea">
+            <div class="goal-box">
+                <div style="font-size: 0.8rem; color: var(--neon-blue);">لغز كروي</div>
+                <div id="triviaQuestion" style="font-size: 1.12rem; font-weight: 900; margin-top: 6px;"></div>
+                <div id="triviaAnswer" class="hidden" style="margin-top: 10px; color: var(--neon-green); font-weight: 700;"></div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                <button class="secondary" style="flex: 1;" onclick="revealTriviaAnswer()">إظهار الإجابة</button>
+                <button class="secondary" style="flex: 1;" onclick="nextTriviaRound(null)">تخطي اللغز</button>
+            </div>
+
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">منح +100 نقطة للفائز والانتقال للتالي:</div>
+            <div id="triviaAwardGrid" class="player-list"></div>
+        </div>
+
+        <div id="triviaEndArea" class="hidden">
+            <div class="summary-box">
+                <div style="font-size: 1.2rem; font-weight: 900; color: var(--gold);">انتهت جولات خمن اللحظة!</div>
+                <div id="triviaSummaryDetail" style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);"></div>
+            </div>
+            <button style="width: 100%;" onclick="navigateTo('pageHub')">العودة إلى قائمة الألعاب</button>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة 7: النتائج -->
+<section id="pageScores" class="page">
+    <div class="card">
+        <h2>
+            <span>🏆 جدول النقاط</span>
+            <button class="nav-btn" onclick="resetScores()">تصفير النقاط</button>
+        </h2>
+        <div id="scoresList"></div>
+    </div>
+</section>
+
+<script>
+    const STORAGE_KEY = "ahmed_games_kora_v3";
+    let players = loadSavedPlayers();
+
+    const pageTitles = {
+        pageSetup: "صفحة اللاعبين",
+        pageHub: "صفحة الألعاب",
+        pagePenalty: "ضربات الجزاء",
+        pageTimeAuction: "مزاد الوقت",
+        pageImpostor: "لعبة المندس الكروي",
+        pageTrivia: "لعبة خمن اللحظة",
+        pageScores: "صفحة النتائج"
+    };
+
+    const footballPlayers = [
+        "محمد صلاح", "ليونيل ميسي", "كريستيانو رونالدو", "زين الدين زيدان",
+        "كيفين دي بروين", "سيرجيو راموس", "نيمار جونيور", "لوكا مودريتش",
+        "إيرلينج هالاند", "محمد أبو تريكة", "كيليان مبابي", "مانويل نوير",
+        "رونالدينيو", "رونالدو الظاهرة", "أندريس إنييستا", "تشافي هيرنانديز",
+        "كريم بنزيما", "توني كروس", "مارسيلو", "باولو مالديني",
+        "أليساندرو نيستا", "جانلويجي بوفون", "أندريا بيرلو", "فرانشيسكو توتي",
+        "تييري هنري", "دينيس بيركامب", "ستيفن جيرارد", "فرانك لامبارد",
+        "واين روني", "ديدييه دروجبا", "صامويل إيتو", "يايا توريه",
+        "ساديو ماني", "رياض محرز", "أشرف حكيمي", "حكيم زياش",
+        "عمر مرموش", "إمام عاشور", "محمود الخطيب", "حسام حسن",
+        "وائل جمعة", "عصام الحضري", "ميدو", "شيكابالا",
+        "فينيسيوس جونيور", "جود بيلينجهام", "بوكايو ساكا", "لامين يامال",
+        "بيدري", "جافي", "أنطوان جريزمان", "هاري كين",
+        "روبرت ليفاندوفسكي", "إيكر كاسياس", "كارليس بويول"
+    ];
+
+    const auctionChallenges = [
+        "اذكر أكبر عدد من اللاعبين لعبوا لريال مدريد وبرشلونة",
+        "اذكر أندية فازت بدوري أبطال أوروبا",
+        "اذكر لاعبين مصريين احترفوا في الدوري الإنجليزي",
+        "اذكر مدربين توجوا بكأس العالم",
+        "اذكر منتخبات عربية شاركت في كأس العالم",
+        "اذكر لاعبين ارتدوا الرقم 10 مع الأرجنتين أو البرازيل",
+        "اذكر لاعبين فازوا بالكرة الذهبية",
+        "اذكر منتخبات فازت بكأس الأمم الأفريقية",
+        "اذكر أندية فازت بالدوري الإنجليزي الممتاز",
+        "اذكر لاعبين لعبوا في يوفنتوس وإنتر ميلان"
+    ];
+
+    const triviaQuestions = [
+        { q: "من هو أكثر لاعب تسجيلاً للأهداف في تاريخ دوري أبطال أوروبا؟", a: "كريستيانو رونالدو" },
+        { q: "أي منتخب تُوّج بأول نسخة من كأس العالم عام 1930؟", a: "منتخب الأوروجواي" },
+        { q: "من هو المدرب الذي قاد إسبانيا للفوز بكأس العالم 2010؟", a: "فيسنتي ديل بوسكي" },
+        { q: "في أي عام حقق منتخب مصر لقب كأس الأمم الأفريقية للمرة السابعة؟", a: "2010" },
+        { q: "من هو اللاعب الذي سجل أسرع هاتريك في تاريخ الدوري الإنجليزي الممتاز؟", a: "ساديو ماني" },
+        { q: "من هو اللاعب الملقب بـ «الظاهرة» وتُوّج بكأس العالم 1994 و2002 مع البرازيل؟", a: "رونالدو نازاريو" },
+        { q: "أي نادٍ إنجليزي أكمل موسم الدوري الإنجليزي الممتاز 2003-2004 دون أي خسارة؟", a: "أرسنال" },
+        { q: "من هو أكثر لاعب تتويجاً بالكرة الذهبية عبر التاريخ؟", a: "ليونيل ميسي" },
+        { q: "في أي مدينة أقيم نهائي كأس العالم 2022؟", a: "لوسيل (قطر)" },
+        { q: "من هو الهداف التاريخي لمنتخب مصر في المباريات الدولية؟", a: "حسام حسن" },
+        { q: "أي منتخب تُوّج بكأس الأمم الأفريقية 2023؟", a: "منتخب كوت ديفوار" },
+        { q: "من هو اللاعب الذي سجل هدف الفوز لمنتخب ألمانيا في نهائي كأس العالم 2014؟", a: "ماريو جوتزه" },
+        { q: "أي نادٍ هو الأكثر تتويجاً بدوري أبطال أوروبا عبر التاريخ؟", a: "ريال مدريد" },
+        { q: "من هو المدرب الشهير الذي قاد مانشستر يونايتد لثلاثية تاريخية عام 1999؟", a: "أليكس فيرجسون" },
+        { q: "من هو اللاعب الذي سجل هدف إسبانيا الوحيد في نهائي كأس العالم 2010؟", a: "أندريس إنييستا" },
+        { q: "في أي عام استضافت مصر كأس الأمم الأفريقية وتُوّجت باللقب الخامس؟", a: "2006" },
+        { q: "من هو اللاعب المصري الذي قاد ليفربول للتتويج بدوري أبطال أوروبا 2019؟", a: "محمد صلاح" },
+        { q: "أي منتخب فاز بكأس العالم 2018 في روسيا؟", a: "منتخب فرنسا" },
+        { q: "من هو اللاعب الأرجنتيني صاحب هدف «يد الرب» في كأس العالم 1986؟", a: "دييجو مارادونا" },
+        { q: "كم عدد اللاعبين الأساسيين في كل فريق داخل الملعب في كرة القدم؟", a: "11 لاعباً" },
+        { q: "من هو المدرب الذي قاد برشلونة للسداسية التاريخية عام 2009؟", a: "بيب جوارديولا" },
+        { q: "أي نادٍ إيطالي يُلقب بـ «السيدة العجوز»؟", a: "يوفنتوس" },
+        { q: "من هو اللاعب الذي سجل هدف التعادل القاتل في الدقيقة 93 بنهائي دوري الأبطال 2014؟", a: "سيرجيو راموس" },
+        { q: "في أي عام أُقيمت أول بطولة لكأس الأمم الأفريقية؟", a: "1957" },
+        { q: "من هو حارس مرمى منتخب مصر الشهير بلقب «السد العالي»؟", a: "عصام الحضري" },
+        { q: "أي نادٍ عربي يُلقب بـ «نادي القرن» في أفريقيا؟", a: "الأهلي المصري" },
+        { q: "من هو اللاعب الذي أحرز هاتريك في نهائي كأس العالم 2022؟", a: "كيليان مبابي" },
+        { q: "ما هو الملعب التاريخي لنادي برشلونة؟", a: "كامب نو" },
+        { q: "من هو اللاعب الفرنسي الذي سجل هدفين بالرأس في نهائي كأس العالم 1998؟", a: "زين الدين زيدان" },
+        { q: "أي منتخب تُوّج بكأس الأمم الأوروبية يورو 2024؟", a: "منتخب إسبانيا" },
+        { q: "من هو أكثر لاعب مشاركة في تاريخ بطولات كأس العالم؟", a: "ليونيل ميسي" },
+        { q: "أي نادٍ إنجليزي يُلقب بـ «الريدز»؟", a: "ليفربول" },
+        { q: "من هو اللاعب الذي انتقل من برشلونة إلى باريس سان جيرمان عام 2017 في صفقة قياسية؟", a: "نيمار جونيور" },
+        { q: "في أي عام حقق منتخب إيطاليا لقبه الرابع في كأس العالم؟", a: "2006" },
+        { q: "من هو اللاعب البرازيلي الملقب بـ «الجوهرة السوداء»؟", a: "بيليه" },
+        { q: "أي نادٍ ألماني يُلقب بـ «البافاري»؟", a: "بايرن ميونخ" },
+        { q: "من هو المدرب البرتغالي الملقب بـ «الاستثنائي»؟", a: "جوزيه مورينيو" },
+        { q: "كم دقيقة مدة الشوط الواحد في مباراة كرة القدم الرسمية؟", a: "45 دقيقة" },
+        { q: "من هو اللاعب الذي سجل هدف الفوز لمنتخب مصر في نهائي أمم أفريقيا 2008؟", a: "محمد أبو تريكة" },
+        { q: "أي منتخب تُوّج بكأس كوبا أمريكا 2024؟", a: "منتخب الأرجنتين" },
+        { q: "من هو اللاعب البلجيكي صانع الألعاب الشهير مع مانشستر سيتي؟", a: "كيفين دي بروين" },
+        { q: "ما هو اسم البطولة القارية للمنتخبات في أمريكا الجنوبية؟", a: "كوبا أمريكا" },
+        { q: "من هو اللاعب الكرواتي الذي فاز بالكرة الذهبية عام 2018؟", a: "لوكا مودريتش" },
+        { q: "أي نادٍ إسباني يُلقب بـ «الروخيبلانكوس»؟", a: "أتلتيكو مدريد" },
+        { q: "في أي عام فازت مصر بكأس الأمم الأفريقية للمرة الأولى؟", a: "1957" },
+        { q: "من هو اللاعب النرويجي الذي كسر الرقم القياسي لأهداف موسم واحد في الدوري الإنجليزي؟", a: "إيرلينج هالاند" },
+        { q: "أي نادٍ إنجليزي يُلقب بـ «البلوز»؟", a: "تشيلسي" },
+        { q: "من هو الحارس الإيطالي الأسطوري الذي تُوّج بكأس العالم 2006؟", a: "جانلويجي بوفون" },
+        { q: "ما هو اللون الأساسي لقميص منتخب البرازيل؟", a: "الأصفر" },
+        { q: "من هو اللاعب الهولندي الطائر الشهير في السبعينيات؟", a: "يوهان كرويف" },
+        { q: "أي نادٍ مصري يُلقب بـ «الفارس الأبيض»؟", a: "الزمالك" },
+        { q: "من هو اللاعب الذي سجل هدفاً بمقصية خلفية رائعة في نهائي دوري الأبطال 2018؟", a: "كريستيانو رونالدو" },
+        { q: "في أي بلد أُقيمت بطولة كأس العالم 2010؟", a: "جنوب أفريقيا" },
+        { q: "من هو اللاعب المصري الذي تألق مع آينتراخت فرانكفورت ومانشستر سيتي؟", a: "عمر مرموش" },
+        { q: "كم عدد التغييرات المسموحة في المباريات الرسمية الحديثة؟", a: "5 تغييرات" },
+        { q: "من هو اللاعب الذي سجل أسرع هدف في تاريخ كأس العالم؟", a: "هاكان شوكور" }
+    ];
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function loadSavedPlayers() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.map(p => ({
+                name: String(p.name || "").trim(),
+                score: Number(p.score) || 0
+            })).filter(p => p.name.length > 0);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function savePlayersToBrowser() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+        } catch (e) {}
+    }
+
+    let activeTimer = null;
+    let suspenseTimeout = null;
+
+    // ضربات الجزاء
+    let p1Idx = 0;
+    let p2Idx = 1;
+    let p1Shots = [];
+    let p2Shots = [];
+    let turnIndex = 0;
+    let currentShooterAngle = "";
+    let suddenDeathMode = false;
+    let penaltyFinished = false;
+    let penaltyWinnerSummary = "";
+
+    // مزاد الوقت (وقت مثبت للـ 3 جولات)
+    let auctionRound = 1;
+    const AUCTION_MAX_ROUNDS = 3;
+    let auctionDeck = [];
+    let chosenAuctionDuration = null;
+    let auctionPlayerIdx = -1;
+
+    // المندس الكروي
+    let impostorIdx = -1;
+    let secretPlayer = "";
+    let revealIdx = 0;
+    let cardOpened = false;
+
+    let oneWordLap = 1;
+    const ONE_WORD_MAX_LAPS = 3;
+    let oneWordPlayerIdx = 0;
+
+    let questionPairs = [];
+    let questionPairIdx = 0;
+
+    let voterTurnIdx = 0;
+    let votesMap = {};
+    let suspicionLocked = false;
+
+    let impostorGuessedCorrectly = false;
+    let impostorPickedName = "";
+
+    // إعدادات لعبة خمن اللحظة
+    let triviaRound = 1;
+    const TRIVIA_MAX_ROUNDS = 3;
+    let triviaPool = [];
+    let currentTrivia = null;
+    let triviaSolvedCount = 0;
+
+    function clearImpTimers() {
+        clearInterval(activeTimer);
+        clearTimeout(suspenseTimeout);
+    }
+
+    function navigateTo(pageId) {
+        clearImpTimers();
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.getElementById('pageIndicator').innerText = pageTitles[pageId] || "AHMED GAMES";
+
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        if (pageId === 'pageSetup') document.getElementById('navSetup').classList.add('active');
+        if (pageId === 'pageHub') document.getElementById('navHub').classList.add('active');
+        if (pageId === 'pageScores') {
+            document.getElementById('navScores').classList.add('active');
+            renderScoresPage();
+        }
+    }
+
+    function addPlayer() {
+        const input = document.getElementById('playerNameInput');
+        const name = input.value.trim();
+        if (!name || players.length >= 12) return;
+        players.push({ name, score: 0 });
+        savePlayersToBrowser();
+        input.value = '';
+        renderPlayersUI();
+    }
+
+    function removePlayer(index) {
+        players.splice(index, 1);
+        savePlayersToBrowser();
+        renderPlayersUI();
+    }
+
+    function clearSavedPlayers() {
+        players = [];
+        savePlayersToBrowser();
+        renderPlayersUI();
+    }
+
+    function renderPlayersUI() {
+        const count = players.length;
+        document.getElementById('playerCountBadge').innerText = `${count} ${count === 1 ? 'لاعب' : 'لاعبين'}`;
+        document.getElementById('hubPlayersCount').innerText = `${count} ${count === 1 ? 'لاعب' : 'لاعبين'}`;
+        document.getElementById('emptyPlayersMsg').classList.toggle('hidden', count > 0);
+
+        document.getElementById('playerList').innerHTML = players.map((p, idx) => `
+            <div class="player-chip">
+                <span>⚽ ${p.name}</span>
+                <span class="remove-btn" onclick="removePlayer(${idx})">×</span>
+            </div>
+        `).join('');
+    }
+
+    function goToGamesHub() {
+        if (players.length < 2) {
+            alert("أضف لاعبين اثنين على الأقل للانتقال إلى الألعاب.");
+            return;
+        }
+        navigateTo('pageHub');
+    }
+
+    function openGame(gamePageId) {
+        if (gamePageId === 'pageImpostor') {
+            if (players.length < 3) {
+                alert("لعبة المندس الكروي تحتاج 3 لاعبين على الأقل.");
+                return;
+            }
+            initImpostorGame();
+        } else if (gamePageId === 'pageTimeAuction') {
+            initTimeAuctionGame();
+        } else if (gamePageId === 'pagePenalty') {
+            initPenaltyGame();
+        } else if (gamePageId === 'pageTrivia') {
+            initTriviaGame();
+        }
+        navigateTo(gamePageId);
+    }
+
+    function addPoints(idx, pts) {
+        if (!players[idx]) return;
+        players[idx].score = Math.max(0, players[idx].score + pts);
+        savePlayersToBrowser();
+    }
+
+    function resetScores() {
+        players.forEach(p => p.score = 0);
+        savePlayersToBrowser();
+        renderScoresPage();
+    }
+
+    function renderScoresPage() {
+        const container = document.getElementById('scoresList');
+        if (players.length === 0) {
+            container.innerHTML = `<div class="empty-state">لا يوجد لاعبون مسجلون حالياً.</div>`;
+            return;
+        }
+        const sorted = [...players].sort((a, b) => b.score - a.score);
+        container.innerHTML = sorted.map((p, i) => `
+            <div class="score-row">
+                <span>${i === 0 && p.score > 0 ? '👑 ' : ''}${p.name}</span>
+                <span class="score-pts">${p.score} نقطة</span>
+            </div>
+        `).join('');
+    }
+
+    // --- ضربات الجزاء ---
+    function initPenaltyGame() {
+        p1Idx = 0;
+        p2Idx = players.length > 1 ? 1 : 0;
+        p1Shots = [];
+        p2Shots = [];
+        turnIndex = 0;
+        currentShooterAngle = "";
+        suddenDeathMode = false;
+        penaltyFinished = false;
+        penaltyWinnerSummary = "";
+
+        document.getElementById('roleConflictAlert').classList.add('hidden');
+        document.getElementById('penStatusBadge').innerText = "اختيار اللاعبين";
+        document.getElementById('penaltySetup').classList.remove('hidden');
+        document.getElementById('penaltyPlayArea').classList.add('hidden');
+        renderPenSelectors();
+    }
+
+    function showRoleConflict(msg) {
+        const alertBox = document.getElementById('roleConflictAlert');
+        alertBox.innerText = msg;
+        alertBox.classList.remove('hidden');
+    }
+
+    function hideRoleConflict() {
+        document.getElementById('roleConflictAlert').classList.add('hidden');
+    }
+
+    function selectShooterRole(idx) {
+        if (idx === p2Idx) {
+            showRoleConflict(`لا يمكن اختيار (${players[idx].name}) كمسدد لأنه مختار كحارس الآن.`);
+            return;
+        }
+        p1Idx = idx;
+        hideRoleConflict();
+        renderPenSelectors();
+    }
+
+    function selectKeeperRole(idx) {
+        if (idx === p1Idx) {
+            showRoleConflict(`لا يمكن اختيار (${players[idx].name}) كحارس لأنه هو المسدد.`);
+            return;
+        }
+        p2Idx = idx;
+        hideRoleConflict();
+        renderPenSelectors();
+    }
+
+    function renderPenSelectors() {
+        document.getElementById('p1Select').innerHTML = players.map((p, idx) => {
+            const isSelected = idx === p1Idx;
+            const isKeeper = idx === p2Idx;
+            return `
+                <div class="player-chip ${isKeeper ? 'disabled-role' : ''}"
+                     style="border-color:${isSelected ? 'var(--neon-green)' : ''}"
+                     onclick="selectShooterRole(${idx})">
+                    ${isSelected ? '⚽ ' : (isKeeper ? '🚫 ' : '')}${p.name}
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('p2Select').innerHTML = players.map((p, idx) => {
+            const isSelected = idx === p2Idx;
+            const isShooter = idx === p1Idx;
+            return `
+                <div class="player-chip ${isShooter ? 'disabled-role' : ''}"
+                     style="border-color:${isSelected ? 'var(--neon-blue)' : ''}"
+                     onclick="selectKeeperRole(${idx})">
+                    ${isSelected ? '🧤 ' : (isShooter ? '🚫 ' : '')}${p.name}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function startPenaltyShootout() {
+        if (p1Idx === p2Idx) {
+            showRoleConflict("المسدس والحارس لا يمكن أن يكونا نفس اللاعب.");
+            return;
+        }
+        hideRoleConflict();
+        document.getElementById('penaltySetup').classList.add('hidden');
+        document.getElementById('penaltyPlayArea').classList.remove('hidden');
+        renderPenBoxes();
+        preparePenTurn();
+    }
+
+    function getGoals(arr) {
+        return arr.filter(x => x === 'goal').length;
+    }
+
+    function renderPenBoxes() {
+        const totalSlots = Math.max(5, p1Shots.length, p2Shots.length);
+        const p1Name = players[p1Idx].name;
+        const p2Name = players[p2Idx].name;
+        const g1 = getGoals(p1Shots);
+        const g2 = getGoals(p2Shots);
+
+        const buildSlots = (shotsArr) => {
+            let html = '';
+            for (let i = 0; i < totalSlots; i++) {
+                const st = shotsArr[i];
+                if (st === 'goal') {
+                    html += `<div class="pen-box goal">✅</div>`;
+                } else if (st === 'miss') {
+                    html += `<div class="pen-box miss">❌</div>`;
+                } else {
+                    html += `<div class="pen-box"></div>`;
+                }
+            }
+            return html;
+        };
+
+        document.getElementById('penScoreboard').innerHTML = `
+            <div class="pen-player-row">
+                <div class="pen-player-name" style="color:var(--neon-green);">⚽ ${p1Name} (${g1})</div>
+                <div class="pen-boxes">${buildSlots(p1Shots)}</div>
+            </div>
+            <div class="pen-player-row">
+                <div class="pen-player-name" style="color:var(--neon-blue);">🧤 ${p2Name} (${g2})</div>
+                <div class="pen-boxes">${buildSlots(p2Shots)}</div>
+            </div>
+        `;
+    }
+
+    function preparePenTurn() {
+        if (penaltyFinished) return;
+
+        const shotNumber = Math.floor(turnIndex / 2) + 1;
+        document.getElementById('penStatusBadge').innerText = suddenDeathMode
+            ? `ضربة بضربة #${shotNumber}`
+            : `الضربة ${shotNumber} / 5`;
+
+        const shooterIsP1 = (turnIndex % 2 === 0);
+        const shooterName = shooterIsP1 ? players[p1Idx].name : players[p2Idx].name;
+        const keeperName = shooterIsP1 ? players[p2Idx].name : players[p1Idx].name;
+
+        document.getElementById('penShooterBox').classList.remove('hidden');
+        document.getElementById('penKeeperBox').classList.add('hidden');
+        document.getElementById('penStepResult').classList.add('hidden');
+        document.getElementById('penMatchOverBox').classList.add('hidden');
+
+        document.getElementById('activeShooterName').innerText = shooterName;
+        document.getElementById('activeKeeperName').innerText = keeperName;
+    }
+
+    function recordShooterAngle(angle) {
+        currentShooterAngle = angle;
+        const shooterIsP1 = (turnIndex % 2 === 0);
+        const keeperName = shooterIsP1 ? players[p2Idx].name : players[p1Idx].name;
+
+        document.getElementById('penShooterBox').classList.add('hidden');
+        document.getElementById('penKeeperBox').classList.remove('hidden');
+        document.getElementById('keeperActionName').innerText = keeperName;
+    }
+
+    function recordKeeperAngle(keeperAngle) {
+        document.getElementById('penKeeperBox').classList.add('hidden');
+        document.getElementById('penStepResult').classList.remove('hidden');
+
+        const shooterIsP1 = (turnIndex % 2 === 0);
+        const shooterPlayerIdx = shooterIsP1 ? p1Idx : p2Idx;
+        const keeperPlayerIdx = shooterIsP1 ? p2Idx : p1Idx;
+        const shooterName = players[shooterPlayerIdx].name;
+        const keeperName = players[keeperPlayerIdx].name;
+
+        const isSaved = (currentShooterAngle === keeperAngle);
+        const outcome = isSaved ? 'miss' : 'goal';
+
+        if (shooterIsP1) {
+            p1Shots.push(outcome);
+        } else {
+            p2Shots.push(outcome);
+        }
+
+        if (isSaved) {
+            addPoints(keeperPlayerIdx, 50);
+            document.getElementById('penStepTitle').innerText = `❌ ضاعت / تصدى لها ${keeperName}!`;
+            document.getElementById('penStepTitle').style.color = 'var(--neon-red)';
+            document.getElementById('penStepDesc').innerText = `${shooterName} صوّب (${currentShooterAngle}) والحارس ${keeperName} صدّها (${keeperAngle}).`;
+        } else {
+            addPoints(shooterPlayerIdx, 100);
+            document.getElementById('penStepTitle').innerText = `✅ جابها ${shooterName} هدف!`;
+            document.getElementById('penStepTitle').style.color = 'var(--neon-green)';
+            document.getElementById('penStepDesc').innerText = `${shooterName} سجل في (${currentShooterAngle}) والحارس قفز لـ (${keeperAngle}).`;
+        }
+
+        renderPenBoxes();
+        evaluatePenaltyWinner();
+
+        const btn = document.getElementById('penNextBtn');
+        btn.innerText = penaltyFinished ? "عرض النتيجة النهائية ⬅️" : "الضربة التالية ⬅️";
+    }
+
+    function evaluatePenaltyWinner() {
+        const p1Name = players[p1Idx].name;
+        const p2Name = players[p2Idx].name;
+        const g1 = getGoals(p1Shots);
+        const g2 = getGoals(p2Shots);
+        const n1 = p1Shots.length;
+        const n2 = p2Shots.length;
+
+        if (!suddenDeathMode && n1 <= 5 && n2 <= 5) {
+            const rem1 = 5 - n1;
+            const rem2 = 5 - n2;
+
+            if (g1 > g2 + rem2) {
+                penaltyFinished = true;
+                penaltyWinnerSummary = `فاز ${p1Name} (${g1} - ${g2}) بعد حسم النتيجة!`;
+                return;
+            }
+            if (g2 > g1 + rem1) {
+                penaltyFinished = true;
+                penaltyWinnerSummary = `فاز ${p2Name} (${g2} - ${g1}) بعد حسم النتيجة!`;
+                return;
+            }
+
+            if (n1 === 5 && n2 === 5) {
+                if (g1 > g2) {
+                    penaltyFinished = true;
+                    penaltyWinnerSummary = `فاز ${p1Name} بنتيجة (${g1} - ${g2})!`;
+                    return;
+                }
+                if (g2 > g1) {
+                    penaltyFinished = true;
+                    penaltyWinnerSummary = `فاز ${p2Name} بنتيجة (${g2} - ${g1})!`;
+                    return;
+                }
+                suddenDeathMode = true;
+                return;
+            }
+        }
+
+        if (suddenDeathMode && n1 === n2 && n1 > 5) {
+            if (g1 > g2) {
+                penaltyFinished = true;
+                penaltyWinnerSummary = `فاز ${p1Name} في ضربة بضربة (${g1} - ${g2})!`;
+            } else if (g2 > g1) {
+                penaltyFinished = true;
+                penaltyWinnerSummary = `فاز ${p2Name} في ضربة بضربة (${g2} - ${g1})!`;
+            }
+        }
+    }
+
+    function continuePenaltyFlow() {
+        if (penaltyFinished) {
+            document.getElementById('penStepResult').classList.add('hidden');
+            document.getElementById('penMatchOverBox').classList.remove('hidden');
+            document.getElementById('penChampionText').innerText = penaltyWinnerSummary;
+            document.getElementById('penStatusBadge').innerText = "انتهت اللعبة";
+            return;
+        }
+        turnIndex++;
+        preparePenTurn();
+    }
+
+    // --- مزاد الوقت (وقت مثبت على الجولات الـ 3 بالكامل) ---
+    function initTimeAuctionGame() {
+        clearInterval(activeTimer);
+        auctionRound = 1;
+        chosenAuctionDuration = null;
+        auctionDeck = shuffleArray(auctionChallenges);
+
+        document.getElementById('auctionRoundBadge').innerText = `اختيار الوقت`;
+        document.getElementById('auctionTimeStep').classList.remove('hidden');
+        document.getElementById('auctionActiveArea').classList.add('hidden');
+        document.getElementById('auctionEndArea').classList.add('hidden');
+    }
+
+    function selectAuctionDuration(seconds) {
+        chosenAuctionDuration = seconds;
+        auctionRound = 1;
+        document.getElementById('auctionTimeStep').classList.add('hidden');
+        document.getElementById('auctionActiveArea').classList.remove('hidden');
+        document.getElementById('auctionEndArea').classList.add('hidden');
+        document.getElementById('lockedAuctionSecLabel').innerText = `${seconds} ثوانٍ`;
+        loadAuctionRound();
+    }
+
+    function loadAuctionRound() {
+        clearInterval(activeTimer);
+        document.getElementById('auctionRoundBadge').innerText = `جولة ${auctionRound} / ${AUCTION_MAX_ROUNDS}`;
+        document.getElementById('auctionPlayerStep').classList.remove('hidden');
+        document.getElementById('auctionCountdownStep').classList.add('hidden');
+
+        document.getElementById('auctionChallengeText').innerText = auctionDeck[(auctionRound - 1) % auctionDeck.length];
+        document.getElementById('auctionPlayersGrid').innerHTML = players.map((p, idx) => `
+            <button onclick="startAuctionTimer(${idx})">⏳ ${p.name}</button>
+        `).join('');
+    }
+
+    function startAuctionTimer(idx) {
+        auctionPlayerIdx = idx;
+        document.getElementById('auctionPlayerStep').classList.add('hidden');
+        document.getElementById('auctionCountdownStep').classList.remove('hidden');
+        document.getElementById('auctionChallengerName').innerText = players[idx].name;
+
+        let t = chosenAuctionDuration;
+        const timerEl = document.getElementById('auctionTimer');
+        timerEl.style.color = 'var(--gold)';
+        timerEl.innerText = t.toFixed(1);
+
+        activeTimer = setInterval(() => {
+            t -= 0.1;
+            if (t <= 0) {
+                t = 0;
+                clearInterval(activeTimer);
+                timerEl.style.color = 'var(--neon-red)';
+            }
+            timerEl.innerText = t.toFixed(1);
+        }, 100);
+    }
+
+    function finishAuctionRound(won) {
+        clearInterval(activeTimer);
+        addPoints(auctionPlayerIdx, won ? 100 : -50);
+
+        if (auctionRound < AUCTION_MAX_ROUNDS) {
+            auctionRound++;
+            loadAuctionRound();
+        } else {
+            document.getElementById('auctionActiveArea').classList.add('hidden');
+            document.getElementById('auctionEndArea').classList.remove('hidden');
+            document.getElementById('auctionEndSummary').innerText =
+                `تم إنهاء الجولات الـ 3 بوقت ثابت (${chosenAuctionDuration} ثوانٍ) وحفظ النقاط.`;
+        }
+    }
+
+    // --- المندس الكروي ---
+    function hideAllImpStages() {
+        [
+            'impRevealStage',
+            'impModeChooseStage',
+            'impOneWordStage',
+            'impQuestionsStage',
+            'impSuspicionStage',
+            'impRevealImpostorStage',
+            'impCircleGuessStage',
+            'impFinalResultStage'
+        ].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    function initImpostorGame() {
+        clearImpTimers();
+        revealIdx = 0;
+        impostorIdx = Math.floor(Math.random() * players.length);
+        secretPlayer = shuffleArray(footballPlayers)[0];
+        votesMap = {};
+        suspicionLocked = false;
+        impostorGuessedCorrectly = false;
+        impostorPickedName = "";
+
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "كشف الأدوار";
+        document.getElementById('impRevealStage').classList.remove('hidden');
+        prepareImpRevealCard();
+    }
+
+    function prepareImpRevealCard() {
+        cardOpened = false;
+        const card = document.getElementById('impSecretCard');
+        card.className = 'secret-box';
+        document.getElementById('impRevealPlayerName').innerText = players[revealIdx].name;
+        document.getElementById('impSecretPrompt').classList.remove('hidden');
+        document.getElementById('impSecretDetails').classList.add('hidden');
+        document.getElementById('impNextRevealBtn').classList.add('hidden');
+    }
+
+    function toggleImpSecretCard() {
+        if (cardOpened) return;
+        cardOpened = true;
+        const card = document.getElementById('impSecretCard');
+        const details = document.getElementById('impSecretDetails');
+        document.getElementById('impSecretPrompt').classList.add('hidden');
+        details.classList.remove('hidden');
+
+        if (revealIdx === impostorIdx) {
+            card.classList.add('impostor');
+            details.innerHTML = `
+                <div style="color: var(--neon-red); font-weight: 900;">🕵️‍♂️ أنت المندس!</div>
+                <div class="big-word">مثّل أنك تعرف اللاعب</div>
+            `;
+        } else {
+            card.classList.add('revealed');
+            details.innerHTML = `
+                <div style="color: var(--neon-green); font-weight: 900;">⚽ اللاعب السري</div>
+                <div class="big-word">${secretPlayer}</div>
+            `;
+        }
+        document.getElementById('impNextRevealBtn').classList.remove('hidden');
+    }
+
+    function advanceImpReveal() {
+        revealIdx++;
+        if (revealIdx < players.length) {
+            prepareImpRevealCard();
+        } else {
+            hideAllImpStages();
+            document.getElementById('impStageBadge').innerText = "حان وقت المواجهة";
+            document.getElementById('impModeChooseStage').classList.remove('hidden');
+        }
+    }
+
+    function startOneWordRounds() {
+        oneWordLap = 1;
+        oneWordPlayerIdx = 0;
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "كلمة واحدة (3 لفات)";
+        document.getElementById('impOneWordStage').classList.remove('hidden');
+        renderOneWordTurn();
+    }
+
+    function renderOneWordTurn() {
+        document.getElementById('oneWordLapLabel').innerText = `اللفة ${oneWordLap} / ${ONE_WORD_MAX_LAPS}`;
+        document.getElementById('oneWordCurrentPlayer').innerText = players[oneWordPlayerIdx].name;
+    }
+
+    function confirmOneWordTurn() {
+        oneWordPlayerIdx++;
+        if (oneWordPlayerIdx >= players.length) {
+            oneWordPlayerIdx = 0;
+            if (oneWordLap < ONE_WORD_MAX_LAPS) {
+                oneWordLap++;
+            } else {
+                enterSuspicionVoting();
+                return;
+            }
+        }
+        renderOneWordTurn();
+    }
+
+    function buildNonConsecutivePairs(count) {
+        const rawPairs = [];
+        for (let asker = 0; asker < count; asker++) {
+            for (let target = 0; target < count; target++) {
+                if (asker !== target) {
+                    rawPairs.push({ asker, target });
+                }
+            }
+        }
+
+        let best = shuffleArray(rawPairs);
+        for (let attempt = 0; attempt < 25; attempt++) {
+            const candidate = shuffleArray(rawPairs);
+            let clashes = 0;
+            for (let i = 1; i < candidate.length; i++) {
+                if (candidate[i].asker === candidate[i - 1].asker) {
+                    clashes++;
+                }
+            }
+            best = candidate;
+            if (clashes === 0) break;
+        }
+        return best;
+    }
+
+    function startInterrogations() {
+        questionPairs = buildNonConsecutivePairs(players.length);
+        questionPairIdx = 0;
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "أسئلة بين اللاعبين";
+        document.getElementById('impQuestionsStage').classList.remove('hidden');
+        document.getElementById('nextQuestionPairBtn').classList.remove('hidden');
+        document.getElementById('questionsDoneOkBtn').classList.add('hidden');
+        renderQuestionPair();
+    }
+
+    function renderQuestionPair() {
+        const pair = questionPairs[questionPairIdx];
+        const askerName = players[pair.asker].name;
+        const targetName = players[pair.target].name;
+        document.getElementById('qProgressLabel').innerText = `سؤال ${questionPairIdx + 1} / ${questionPairs.length}`;
+        document.getElementById('currentQuestionPairText').innerText = `${askerName} اسأل ${targetName}`;
+    }
+
+    function advanceQuestionPair() {
+        questionPairIdx++;
+        if (questionPairIdx < questionPairs.length) {
+            renderQuestionPair();
+        } else {
+            document.getElementById('qProgressLabel').innerText = "اكتملت جميع الأسئلة";
+            document.getElementById('currentQuestionPairText').innerText = "انتهت أسئلة اللاعبين! اضغط موافق للانتقال إلى مرحلة الشك.";
+            document.getElementById('nextQuestionPairBtn').classList.add('hidden');
+            document.getElementById('questionsDoneOkBtn').classList.remove('hidden');
+        }
+    }
+
+    function enterSuspicionVoting() {
+        voterTurnIdx = 0;
+        votesMap = {};
+        suspicionLocked = false;
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "مرحلة الشك";
+        document.getElementById('impSuspicionStage').classList.remove('hidden');
+        renderSuspicionTurn();
+    }
+
+    function renderSuspicionTurn() {
+        suspicionLocked = false;
+        const currentVoter = players[voterTurnIdx];
+        document.getElementById('voterTurnName').innerText = currentVoter.name;
+
+        const grid = document.getElementById('suspicionChoicesGrid');
+        grid.innerHTML = players
+            .map((p, idx) => ({ p, idx }))
+            .filter(item => item.idx !== voterTurnIdx)
+            .map(item => `
+                <button id="suspectBtn_${item.idx}" class="secondary" onclick="pickSuspect(${item.idx})">
+                    ${item.p.name}
+                </button>
+            `).join('');
+    }
+
+    function pickSuspect(suspectIdx) {
+        if (suspicionLocked) return;
+        suspicionLocked = true;
+
+        votesMap[voterTurnIdx] = suspectIdx;
+        const chosenBtn = document.getElementById(`suspectBtn_${suspectIdx}`);
+        if (chosenBtn) {
+            chosenBtn.classList.remove('secondary');
+            chosenBtn.classList.add('picked-green');
+        }
+
+        suspenseTimeout = setTimeout(() => {
+            voterTurnIdx++;
+            if (voterTurnIdx < players.length) {
+                renderSuspicionTurn();
+            } else {
+                startImpostorCountdown321();
+            }
+        }, 2000);
+    }
+
+    function startImpostorCountdown321() {
+        clearImpTimers();
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "كشف المهندس";
+        document.getElementById('impRevealImpostorStage').classList.remove('hidden');
+
+        let count = 3;
+        const numEl = document.getElementById('impCountdown321');
+        const idEl = document.getElementById('impIdentityReveal');
+        const goBtn = document.getElementById('goToCircleBtn');
+
+        numEl.classList.remove('hidden');
+        idEl.classList.add('hidden');
+        goBtn.classList.add('hidden');
+        numEl.innerText = count;
+
+        activeTimer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                numEl.innerText = count;
+            } else {
+                clearInterval(activeTimer);
+                numEl.classList.add('hidden');
+                idEl.innerText = `المهندس الكروي هو: ${players[impostorIdx].name}`;
+                idEl.classList.remove('hidden');
+                goBtn.classList.remove('hidden');
+            }
+        }, 1000);
+    }
+
+    function enterImpostorCircle() {
+        clearImpTimers();
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "اختيار اللاعب السري";
+        document.getElementById('impCircleGuessStage').classList.remove('hidden');
+
+        const distractors = shuffleArray(footballPlayers.filter(name => name !== secretPlayer)).slice(0, 9);
+        const tenOptions = shuffleArray([secretPlayer, ...distractors]);
+
+        document.getElementById('imp10OptionsGrid').innerHTML = tenOptions.map(name => `
+            <button class="option-10-btn secondary" onclick="impostorSelectPlayer('${name.replace(/'/g, "\\'")}')">
+                ${name}
+            </button>
+        `).join('');
+
+        let rem = 20.0;
+        const timerEl = document.getElementById('imp20SecTimer');
+        timerEl.style.color = 'var(--gold)';
+        timerEl.innerText = rem.toFixed(1);
+
+        activeTimer = setInterval(() => {
+            rem -= 0.1;
+            if (rem <= 0) {
+                rem = 0;
+                clearInterval(activeTimer);
+                timerEl.innerText = "0.0";
+                finishImpostorRound("لم يختر في الوقت");
+            } else {
+                timerEl.innerText = rem.toFixed(1);
+            }
+        }, 100);
+    }
+
+    function impostorSelectPlayer(pickedName) {
+        clearInterval(activeTimer);
+        finishImpostorRound(pickedName);
+    }
+
+    function finishImpostorRound(pickedName) {
+        impostorPickedName = pickedName;
+        impostorGuessedCorrectly = (pickedName === secretPlayer);
+
+        if (impostorGuessedCorrectly) {
+            addPoints(impostorIdx, 200);
+        }
+
+        const rightGuessers = [];
+        players.forEach((p, idx) => {
+            if (votesMap[idx] === impostorIdx) {
+                addPoints(idx, 200);
+                rightGuessers.push(p.name);
+            }
+        });
+
+        hideAllImpStages();
+        document.getElementById('impStageBadge').innerText = "النتيجة النهائية";
+        document.getElementById('impFinalResultStage').classList.remove('hidden');
+
+        const impName = players[impostorIdx].name;
+        const impPtsText = impostorGuessedCorrectly
+            ? `المهندس (${impName}) اختار (${pickedName}) بشكل صحيح وحصل على +200 نقطة.`
+            : `المهندس (${impName}) اختار (${pickedName}) بينما اللاعب السري كان (${secretPlayer}) وحصل على 0 نقطة.`;
+
+        const votersPtsText = rightGuessers.length > 0
+            ? `من توقعوا المهندس صح (+200 نقطة): ${rightGuessers.join('، ')}.`
+            : `لم يتوقع أحد المهندس بشكل صحيح (0 نقطة للجميع).`;
+
+        document.getElementById('impFinalDetails').innerHTML = `
+            <div>${impPtsText}</div>
+            <div style="margin-top:8px; color:var(--neon-green);">${votersPtsText}</div>
+        `;
+    }
+
+    // --- إعدادات لعبة خمن اللحظة ---
+    function initTriviaGame() {
+        triviaRound = 1;
+        triviaSolvedCount = 0;
+
+        triviaPool = shuffleArray(triviaQuestions).slice(0, TRIVIA_MAX_ROUNDS);
+
+        document.getElementById('triviaActiveArea').classList.remove('hidden');
+        document.getElementById('triviaEndArea').classList.add('hidden');
+
+        document.getElementById('triviaAwardGrid').innerHTML =
+            players.map((p, idx) => `
+                <button class="secondary" onclick="nextTriviaRound(${idx})">
+                    🏆 ${p.name}
+                </button>
+            `).join('');
+
+        renderTriviaRound();
+    }
+
+    function renderTriviaRound() {
+        document.getElementById('triviaRoundBadge').innerText =
+            `لغز ${triviaRound} / ${TRIVIA_MAX_ROUNDS}`;
+
+        currentTrivia = triviaPool[triviaRound - 1];
+
+        document.getElementById('triviaQuestion').innerText = currentTrivia.q;
+        document.getElementById('triviaAnswer').innerText = `الإجابة: ${currentTrivia.a}`;
+        document.getElementById('triviaAnswer').classList.add('hidden');
+    }
+
+    function revealTriviaAnswer() {
+        document.getElementById('triviaAnswer').classList.remove('hidden');
+    }
+
+    function nextTriviaRound(winnerIdx) {
+        if (winnerIdx !== null) {
+            addPoints(winnerIdx, 100);
+            triviaSolvedCount++;
+        }
+
+        if (triviaRound < TRIVIA_MAX_ROUNDS) {
+            triviaRound++;
+            renderTriviaRound();
+        } else {
+            document.getElementById('triviaActiveArea').classList.add('hidden');
+            document.getElementById('triviaEndArea').classList.remove('hidden');
+
+            document.getElementById('triviaSummaryDetail').innerText =
+                `تمت الإجابة على ${triviaSolvedCount} من أصل ${TRIVIA_MAX_ROUNDS} ألغاز.`;
+        }
+    }
+
+    renderPlayersUI();
+</script>
+</body>
+</html>
